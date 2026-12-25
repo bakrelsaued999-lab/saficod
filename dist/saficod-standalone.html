@@ -1,0 +1,4755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafiCOD — صافي كود | حاسبة صافي ربح الدفع عند الاستلام وحماية مرتجعات COD</title>
+  <meta name="description" content="احسب صافي ربحك الحقيقي بعد ضريبة القيمة المضافة وعمولات Paymob ومدى وتابي وتمارا ومرتجعات الدفع عند الاستلام (RTO) في مصر والسعودية والإمارات، مع فحص مخاطر الطلبات وتأكيد واتساب بنقرة واحدة." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230d5c46'/%3E%3Cpath d='M18 28s8-4 8-10V11l-8-3-8 3v7c0 6 8 10 8 10z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m14.5 18 2.4 2.4 4.6-4.8' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================================
+   SafiCOD Design System — Editorial Fintech / Light Mode (RTL & LTR Native)
+   Uses CSS logical properties exclusively for seamless Arabic/English mirroring.
+   ============================================================================ */
+
+:root {
+  --bg: #f6f5f1;
+  --bg-subtle: #efede6;
+  --surface: #ffffff;
+  --surface-muted: #faf9f6;
+  --border: #e4e1d8;
+  --border-strong: #d3cec2;
+
+  --ink: #141a1f;
+  --ink-secondary: #4e5963;
+  --ink-muted: #768089;
+
+  /* Primary: Deep Cedar Emerald — financial clarity & net profit */
+  --brand: #0d5c46;
+  --brand-hover: #0a4a38;
+  --brand-soft: #eaf4f0;
+  --brand-soft-border: #c5e1d7;
+
+  /* Restrained semantic states */
+  --profit: #0d6e4f;
+  --profit-bg: #ebf7f2;
+  --warn: #945600;
+  --warn-bg: #fef6e6;
+  --warn-border: #f0d7a7;
+  --danger: #b42318;
+  --danger-bg: #fef0ee;
+  --danger-border: #f4c7c2;
+  --info: #1d4f73;
+  --info-bg: #edf4f9;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-xs: 0 1px 2px rgba(20, 26, 31, 0.04);
+  --shadow-sm: 0 2px 8px rgba(20, 26, 31, 0.05), 0 1px 2px rgba(20, 26, 31, 0.03);
+  --shadow-md: 0 10px 28px rgba(20, 26, 31, 0.09), 0 2px 6px rgba(20, 26, 31, 0.04);
+
+  --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-en: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --transition: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ar);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+html[lang='en'] body {
+  font-family: var(--font-en);
+}
+
+.num,
+input[type='number'],
+.kpi-value,
+.waterfall-val,
+.table td.num {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ---------------- Top Header ---------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(246, 245, 241, 0.92);
+  backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(13, 92, 70, 0.25);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+
+.brand-tag {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.market-switcher {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+}
+
+.market-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.market-btn:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.market-btn.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ---------------- Primary Nav Tabs ---------------- */
+.subnav {
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+}
+
+.subnav-inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 13px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color var(--transition);
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+}
+
+.nav-tab.active {
+  color: var(--brand);
+}
+
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  inset-inline: 12px;
+  inset-block-end: 0;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  background: var(--brand);
+}
+
+.tab-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-badge.neutral {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition), color var(--transition);
+}
+
+.btn:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: #fff;
+}
+
+.btn-wa {
+  background: #128c4b;
+  border-color: #128c4b;
+  color: #fff;
+}
+
+.btn-wa:hover {
+  background: #0e723d;
+  border-color: #0e723d;
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.btn-danger-soft {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.btn-danger-soft:hover {
+  background: #fce2de;
+}
+
+.btn-sm {
+  font-size: 0.78rem;
+  padding: 5px 10px;
+}
+
+/* ---------------- Main Layout ---------------- */
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 24px 20px 64px;
+}
+
+.panel {
+  display: none;
+  animation: fadeIn 180ms ease;
+}
+
+.panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------- Editorial Hero Strip ---------------- */
+.hero-strip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block-end: 20px;
+  margin-block-end: 22px;
+  border-block-end: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.hero-copy {
+  max-width: 720px;
+}
+
+.hero-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brand);
+  letter-spacing: 0.02em;
+  margin-block-end: 6px;
+}
+
+.hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.hero-subtitle {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.benchmark-note {
+  margin-block-start: 10px;
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------------- KPI Summary Row ---------------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-block-end: 20px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.kpi-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-card.highlight-profit {
+  background: var(--brand-soft);
+  border-color: var(--brand-soft-border);
+}
+
+.kpi-card.highlight-loss {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.kpi-value {
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-align: start;
+}
+
+.kpi-card.highlight-profit .kpi-value {
+  color: var(--brand);
+}
+
+.kpi-card.highlight-loss .kpi-value {
+  color: var(--danger);
+}
+
+.kpi-meta {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* ---------------- Workspace Split ---------------- */
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 16px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card-sub {
+  margin: 3px 0 0;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+/* ---------------- Form Controls ---------------- */
+.form-section {
+  padding-block-start: 14px;
+  margin-block-start: 14px;
+  border-block-start: 1px solid var(--border);
+}
+
+.form-section:first-of-type {
+  padding-block-start: 0;
+  margin-block-start: 0;
+  border-block-start: 0;
+}
+
+.form-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--brand);
+  margin: 0 0 10px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+}
+
+.field-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.field input[type='text'],
+.field input[type='number'],
+.field input[type='tel'],
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(13, 92, 70, 0.12);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 4px;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  accent-color: var(--brand);
+  width: 16px;
+  height: 16px;
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.range-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.range-pill {
+  min-width: 58px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Right Stack (Waterfall + Simulator) ---------------- */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.waterfall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wf-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.2fr) minmax(120px, 2fr) auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+}
+
+.wf-row.wf-final {
+  padding-block-start: 12px;
+  margin-block-start: 6px;
+  border-block-start: 1.5px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.wf-label {
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-row.wf-final .wf-label {
+  color: var(--ink);
+}
+
+.wf-sub {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.wf-track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.wf-bar {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wf-bar.gross { background: #263746; }
+.wf-bar.vat { background: #64748b; }
+.wf-bar.cogs { background: #4f6b7a; }
+.wf-bar.ship { background: #b47b19; }
+.wf-bar.rto { background: #c0392b; }
+.wf-bar.ads { background: #2e6b8e; }
+.wf-bar.overhead { background: #7f878f; }
+.wf-bar.net-pos { background: var(--brand); }
+.wf-bar.net-neg { background: var(--danger); }
+
+.waterfall-val {
+  min-width: 112px;
+  text-align: end;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.waterfall-val.neg { color: var(--danger); }
+.waterfall-val.pos { color: var(--profit); }
+
+/* Simulator */
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-block-end: 16px;
+}
+
+.sim-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-stat {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.sim-stat.accent {
+  background: var(--brand-soft);
+  border-color: var(--brand-soft-border);
+}
+
+.sim-stat-label {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  margin-block-end: 4px;
+}
+
+.sim-stat-val {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sim-stat.accent .sim-stat-val {
+  color: var(--brand);
+}
+
+/* Sensitivity SVG Chart */
+.chart-wrap {
+  margin-block-start: 16px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px 8px;
+}
+
+.chart-caption {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-block-end: 8px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Saved Profiles */
+.profiles-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.profile-item {
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.profile-meta {
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.profile-actions {
+  display: flex;
+  gap: 6px;
+  margin-block-start: 4px;
+}
+
+/* ---------------- Order Queue ---------------- */
+.queue-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-end: 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block-end: 14px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.pill-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.pill-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.table th {
+  text-align: start;
+  padding: 11px 12px;
+  background: var(--surface-muted);
+  border-block-end: 1px solid var(--border);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px;
+  border-block-end: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.table tr:last-child td {
+  border-block-end: 0;
+}
+
+.table tr:hover td {
+  background: #fbfaf7;
+}
+
+.order-id {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.cell-sub {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-block-start: 2px;
+}
+
+.pay-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-block-start: 4px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.pay-tag.cod {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.pay-tag.prepaid {
+  background: var(--profit-bg);
+  color: var(--profit);
+}
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.risk-badge.low {
+  background: var(--profit-bg);
+  color: var(--profit);
+}
+
+.risk-badge.medium {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.risk-badge.high {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.reasons-list {
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.status-select {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.row-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 132px;
+}
+
+.row-actions-inline {
+  display: flex;
+  gap: 4px;
+}
+
+/* ---------------- Blacklist & Rules ---------------- */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.check-result {
+  margin-block-start: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: none;
+}
+
+.check-result.show { display: block; }
+.check-result.clean { background: var(--profit-bg); color: var(--profit); }
+.check-result.blocked { background: var(--danger-bg); color: var(--danger); }
+
+.blacklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.blacklist-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+/* ---------------- WhatsApp Templates ---------------- */
+.template-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.var-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 8px 10px;
+}
+
+.chip {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.wa-preview-frame {
+  background: #e9e2d8;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.wa-preview-header {
+  background: #075e54;
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.wa-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.wa-preview-body {
+  padding: 18px 16px 22px;
+  min-height: 220px;
+}
+
+.wa-bubble {
+  background: #dcf8c6;
+  color: #111b21;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+  max-width: 92%;
+}
+
+.wa-time {
+  text-align: end;
+  font-size: 0.68rem;
+  color: #556b5e;
+  margin-block-start: 4px;
+}
+
+/* ---------------- Pricing & GTM ---------------- */
+.roi-banner {
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-soft-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-block-end: 20px;
+}
+
+.billing-toggle {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block-end: 24px;
+}
+
+.price-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.price-card.featured {
+  border-color: var(--brand);
+  box-shadow: 0 8px 26px rgba(13, 92, 70, 0.09);
+}
+
+.price-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: #fff;
+}
+
+.price-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.price-amount span {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.price-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.price-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.price-features li::before {
+  content: '✓';
+  color: var(--brand);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.gtm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gtm-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-muted);
+}
+
+.gtm-item h4 {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+}
+
+.gtm-item p {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--ink-secondary);
+}
+
+/* ---------------- Modals ---------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 31, 0.42);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-block-start: 16px;
+}
+
+/* ---------------- Toast ---------------- */
+.toast {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 18px 20px 36px;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer p {
+  margin: 0;
+  max-width: 820px;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1024px) {
+  .calc-layout,
+  .template-layout {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid,
+  .queue-stats,
+  .sim-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pricing-grid,
+  .gtm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .two-col,
+  .sim-grid,
+  .field-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .wf-row {
+    grid-template-columns: 1fr auto;
+  }
+  .wf-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .topbar-inner {
+    padding: 10px 14px;
+  }
+  .container {
+    padding: 16px 14px 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid,
+  .queue-stats,
+  .sim-results,
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------- Print / PDF Executive Report ---------------- */
+@media print {
+  .topbar,
+  .subnav,
+  .btn,
+  .modal-backdrop,
+  .toast,
+  #simRangeRto,
+  #simRangeShift,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .card,
+  .kpi-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .panel {
+    display: none !important;
+  }
+  #panel-profit {
+    display: block !important;
+  }
+  .calc-layout {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#profit" class="brand" id="brandLink">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brandName">صافي كود</span>
+          <span class="brand-tag" data-i18n="brandTag">حماية أرباح الدفع عند الاستلام</span>
+        </div>
+      </a>
+
+      <div class="topbar-controls">
+        <div class="market-switcher" role="group" aria-label="Market selector">
+          <button type="button" class="market-btn active" data-market="EG" id="mktEG">EG</button>
+          <button type="button" class="market-btn" data-market="SA" id="mktSA">KSA</button>
+          <button type="button" class="market-btn" data-market="AE" id="mktAE">UAE</button>
+          <button type="button" class="market-btn" data-market="US" id="mktUS">USD</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="btn btn-sm btn-primary no-print" id="printReportBtn" data-i18n="exportReport">تقرير PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-navigation Tabs -->
+  <nav class="subnav" aria-label="Main sections">
+    <div class="subnav-inner">
+      <button type="button" class="nav-tab active" data-tab="profit" id="tabProfit">
+        <span data-i18n="navProfit">حاسبة صافي الربح</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="queue" id="tabQueue">
+        <span data-i18n="navQueue">طابور التأكيد</span>
+        <span class="tab-badge" id="navHighRiskCount">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="blacklist" id="tabBlacklist">
+        <span data-i18n="navBlacklist">الحظر والقواعد</span>
+        <span class="tab-badge neutral" id="navBlacklistCount">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="templates" id="tabTemplates">
+        <span data-i18n="navTemplates">قوالب واتساب</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="pricing" id="tabPricing">
+        <span data-i18n="navPricing">الخطط والإطلاق</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: PROFIT CALCULATOR ==================== -->
+    <section class="panel active" id="panel-profit" aria-labelledby="heroHeading">
+      <div class="hero-strip">
+        <div class="hero-copy">
+          <div class="hero-eyebrow" data-i18n="heroEyebrow">مصر · السعودية · الإمارات · Shopify / Salla / Zid</div>
+          <h1 class="hero-title" id="heroHeading" data-i18n="heroTitle">اعرف صافي ربحك الحقيقي وأوقف نزيف مرتجعات COD</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            تحسب منصات الإعلانات المبيعات شاملة الضريبة وقبل خصم مرتجعات الدفع عند الاستلام وعمولات تابي وتمارا وPaymob. صافي كود يكشف لك الربح الحقيقي، يفحص مخاطر الطلبات، ويجهز رسائل تأكيد واتساب بنقرة واحدة — بدون ربط معقد.
+          </p>
+          <div class="benchmark-note" id="benchmarkNote"></div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card highlight-profit" id="kpiNetCard">
+          <span class="kpi-label" data-i18n="kpiNetProfit">صافي الربح الشهري الحقيقي</span>
+          <span class="kpi-value" id="kpiNetProfitVal">—</span>
+          <span class="kpi-meta" id="kpiNetProfitMeta">—</span>
+        </div>
+        <div class="kpi-card highlight-loss">
+          <span class="kpi-label" data-i18n="kpiRtoDrain">نزيف المرتجعات الشهري (RTO)</span>
+          <span class="kpi-value" id="kpiRtoDrainVal">—</span>
+          <span class="kpi-meta" id="kpiRtoDrainMeta">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiBeRoas">نقطة التعادل الحقيقية (ROAS)</span>
+          <span class="kpi-value" id="kpiBeRoasVal">—</span>
+          <span class="kpi-meta" id="kpiBeRoasMeta">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiNaiveRoas">مقارنة بـ ROAS الوهمي</span>
+          <span class="kpi-value" id="kpiNaiveRoasVal">—</span>
+          <span class="kpi-meta" id="kpiNaiveRoasMeta">—</span>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Left Input Column -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="inputsTitle">بيانات المتجر واقتصاديات الطلب</h2>
+            <button type="button" class="btn btn-sm no-print" id="saveProfileBtn" data-i18n="saveProfile">حفظ كملف</button>
+          </div>
+
+          <div class="form-section">
+            <div class="field-grid">
+              <div class="field full">
+                <label for="inpStoreName" data-i18n="storeNameLabel">اسم المتجر</label>
+                <input type="text" id="inpStoreName" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="sectionPricing">السعر والضريبة والتكلفة</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inpOrders" data-i18n="monthlyOrders">الطلبات الشهرية</label>
+                <input type="number" id="inpOrders" min="1" step="10" />
+              </div>
+              <div class="field">
+                <label for="inpAov" data-i18n="aov">متوسط قيمة الطلب (AOV)</label>
+                <input type="number" id="inpAov" min="1" step="10" />
+              </div>
+              <div class="field">
+                <label for="inpCogs" data-i18n="cogs">تكلفة البضاعة (COGS)</label>
+                <input type="number" id="inpCogs" min="0" step="5" />
+              </div>
+              <div class="field">
+                <label for="inpPackaging" data-i18n="packaging">التغليف والتجهيز</label>
+                <input type="number" id="inpPackaging" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpVat" data-i18n="vatPct">ضريبة القيمة المضافة (%)</label>
+                <input type="number" id="inpVat" min="0" max="50" step="0.5" />
+              </div>
+              <div class="field" style="justify-content:end">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="inpVatInclusive" checked />
+                  <span data-i18n="vatInclusive">الأسعار شاملة الضريبة</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="sectionLogistics">الشحن ونسبة المرتجعات (RTO)</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inpShipOut" data-i18n="shipOutbound">شحن الذهاب للطلب</label>
+                <input type="number" id="inpShipOut" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpShipRet" data-i18n="shipReturn">رسوم المرتجع للطلب المرفوض</label>
+                <input type="number" id="inpShipRet" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpRestock" data-i18n="restockLoss">هالك/تشغيل لكل مرتجع</label>
+                <input type="number" id="inpRestock" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpCodRto" data-i18n="codRtoPct">نسبة مرتجع COD (%)</label>
+                <input type="number" id="inpCodRto" min="0" max="90" step="1" />
+              </div>
+              <div class="field full">
+                <label for="inpPrepaidRet" data-i18n="prepaidReturnPct">نسبة مرتجع المدفوع مسبقاً (%)</label>
+                <input type="number" id="inpPrepaidRet" min="0" max="90" step="0.5" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="sectionPayments">توزيع الدفع والعمولات</h3>
+            <div class="field-grid-3">
+              <div class="field">
+                <label for="inpCodShare" data-i18n="codSharePct">نسبة COD (%)</label>
+                <input type="number" id="inpCodShare" min="0" max="100" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpCardShare" data-i18n="cardSharePct">نسبة البطاقات (%)</label>
+                <input type="number" id="inpCardShare" min="0" max="100" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpBnplShare" data-i18n="bnplSharePct">نسبة BNPL (%)</label>
+                <input type="number" id="inpBnplShare" min="0" max="100" step="1" />
+              </div>
+            </div>
+            <div class="field-grid" style="margin-block-start:10px">
+              <div class="field">
+                <label for="inpCodFee" data-i18n="codFeeFixed">رسوم تحصيل COD ثابتة</label>
+                <input type="number" id="inpCodFee" min="0" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="inpCardPct" id="lblCardPct" data-i18n="cardFeePct">عمولة البطاقات (%)</label>
+                <input type="number" id="inpCardPct" min="0" max="20" step="0.05" />
+              </div>
+              <div class="field">
+                <label for="inpCardFixed" data-i18n="cardFeeFixed">ثابت البطاقة</label>
+                <input type="number" id="inpCardFixed" min="0" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="inpBnplPct" id="lblBnplPct" data-i18n="bnplFeePct">عمولة BNPL (%)</label>
+                <input type="number" id="inpBnplPct" min="0" max="30" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="inpBnplFixed" data-i18n="bnplFeeFixed">ثابت BNPL</label>
+                <input type="number" id="inpBnplFixed" min="0" step="0.1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="sectionAds">الإعلانات والمصاريف الثابتة</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inpAdCpa" data-i18n="adSpendPerOrder">تكلفة الإعلان للطلب (CPA)</label>
+                <input type="number" id="inpAdCpa" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpOverhead" data-i18n="monthlyOverhead">مصاريف ثابتة شهرية</label>
+                <input type="number" id="inpOverhead" min="0" step="100" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Column -->
+        <div class="stack">
+          <!-- Monthly P&L Waterfall -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="waterfallTitle">أين تذهب كل مبيعة؟ (التفصيل الشهري)</h2>
+                <p class="card-sub" id="deliverySummaryLine">—</p>
+              </div>
+            </div>
+            <div class="waterfall-list" id="waterfallList"></div>
+          </div>
+
+          <!-- Recovery Simulator -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="simTitle">محاكي إنقاذ الأرباح (What-If)</h2>
+                <p class="card-sub" data-i18n="simSub">شاهد كم ستربح شهرياً عند خفض المرتجعات بتأكيد واتساب وتحويل جزء من COD لدفع مسبق.</p>
+              </div>
+            </div>
+
+            <div class="sim-grid">
+              <div class="field">
+                <label for="simRangeRto" data-i18n="simTargetRto">نسبة مرتجع COD المستهدفة</label>
+                <div class="range-row">
+                  <input type="range" id="simRangeRto" min="5" max="40" step="1" value="15" />
+                  <span class="range-pill num" id="simRtoVal">15%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="simRangeShift" data-i18n="simShiftPrepaid">تحويل جزء من COD لدفع مسبق</label>
+                <div class="range-row">
+                  <input type="range" id="simRangeShift" min="0" max="50" step="5" value="15" />
+                  <span class="range-pill num" id="simShiftVal">+15%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-results">
+              <div class="sim-stat accent">
+                <div class="sim-stat-label" data-i18n="simMonthlySaved">زيادة الربح الشهري</div>
+                <div class="sim-stat-val num" id="simMonthlyVal">—</div>
+              </div>
+              <div class="sim-stat accent">
+                <div class="sim-stat-label" data-i18n="simAnnualSaved">الزيادة السنوية</div>
+                <div class="sim-stat-val num" id="simAnnualVal">—</div>
+              </div>
+              <div class="sim-stat">
+                <div class="sim-stat-label" data-i18n="simOrdersSaved">طلبات تم إنقاذها / شهر</div>
+                <div class="sim-stat-val num" id="simOrdersVal">—</div>
+              </div>
+              <div class="sim-stat">
+                <div class="sim-stat-label" data-i18n="simPayback">تغطية اشتراك $29/شهرياً</div>
+                <div class="sim-stat-val" id="simPaybackVal">—</div>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <div class="chart-caption">
+                <span id="chartTitleText">حساسية صافي الربح تجاه نسبة مرتجعات COD</span>
+                <span id="chartLegendText" class="num">5% → 40% RTO</span>
+              </div>
+              <svg id="sensitivityChart" class="chart-svg" viewBox="0 0 640 196" role="img" aria-label="RTO sensitivity chart"></svg>
+            </div>
+          </div>
+
+          <!-- Saved Store Profiles -->
+          <div class="card no-print">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="profilesTitle">الملفات المحفوظة للمتاجر</h2>
+            </div>
+            <div class="profiles-list" id="profilesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ORDER CONFIRMATION QUEUE ==================== -->
+    <section class="panel" id="panel-queue">
+      <div class="queue-stats">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="statQueueTotal">إجمالي الطلبات</span>
+          <span class="kpi-value" id="qStatTotal">0</span>
+        </div>
+        <div class="kpi-card highlight-loss">
+          <span class="kpi-label" data-i18n="statQueueHigh">مخاطر عالية قبل الشحن</span>
+          <span class="kpi-value" id="qStatHigh">0</span>
+        </div>
+        <div class="kpi-card highlight-profit">
+          <span class="kpi-label" data-i18n="statQueueConfirmed">جاهز للشحن (مؤكد)</span>
+          <span class="kpi-value" id="qStatConfirmed">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="statQueueRiskValue">شحن مهدد بالخسارة</span>
+          <span class="kpi-value" id="qStatRiskShip">0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="queueTitle">طابور فحص المخاطر وتأكيد واتساب</h2>
+            <p class="card-sub" data-i18n="queueSub">كل طلب يُقيّم تلقائياً (0–100) قبل الشحن لحماية ميزانيتك من الشحن المزدوج.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-primary" id="openAddOrderBtn" data-i18n="addOrder">+ إضافة طلب</button>
+            <button type="button" class="btn btn-sm" id="openCsvImportBtn" data-i18n="importCsv">استيراد CSV</button>
+            <button type="button" class="btn btn-sm btn-wa" id="exportConfirmedBtn" data-i18n="exportConfirmed">تصدير المؤكد للشحن (CSV)</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="clearQueueBtn" data-i18n="clearSample">تفريغ القائمة</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="queueFilterPills">
+            <button type="button" class="pill-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
+            <button type="button" class="pill-btn" data-filter="high" data-i18n="filterHigh">خطورة عالية</button>
+            <button type="button" class="pill-btn" data-filter="medium" data-i18n="filterMedium">متوسطة</button>
+            <button type="button" class="pill-btn" data-filter="low" data-i18n="filterLow">منخفضة</button>
+            <button type="button" class="pill-btn" data-filter="pending" data-i18n="filterPending">قيد التأكيد</button>
+            <button type="button" class="pill-btn" data-filter="confirmed" data-i18n="filterConfirmed">مؤكد</button>
+            <button type="button" class="pill-btn" data-filter="hold" data-i18n="filterHold">عربون / تعليق</button>
+          </div>
+          <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+            <select id="queueDialectSelect" aria-label="WhatsApp dialect">
+              <option value="EG">مصري عامي</option>
+              <option value="GCC">خليجي</option>
+              <option value="MSA">فصحى</option>
+              <option value="EN">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th data-i18n="colOrder">الطلب</th>
+                <th data-i18n="colCustomer">العميل والهاتف</th>
+                <th data-i18n="colAddress">المدينة والعنوان</th>
+                <th data-i18n="colTotal">المبلغ والدفع</th>
+                <th data-i18n="colRisk">درجة المخاطر والأسباب</th>
+                <th data-i18n="colStatus">الحالة</th>
+                <th data-i18n="colActions">إجراء سريع</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BLACKLIST & RULES ==================== -->
+    <section class="panel" id="panel-blacklist">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="blacklistTitle">قائمة الحظر وقواعد التقييم</h2>
+              <p class="card-sub" data-i18n="blacklistSub">أوقف العملاء ذوي المرتجعات المتكررة تلقائياً وخصص أوزان المخاطر لمتجرك.</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="exportBlacklistBtn">CSV</button>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="checkPhoneTitle">فحص سريع لرقم عميل</h3>
+            <div style="display:flex;gap:8px">
+              <div class="field" style="flex:1">
+                <input type="tel" id="checkPhoneInput" placeholder="01012345678" />
+              </div>
+              <button type="button" class="btn btn-primary" id="checkPhoneBtn" data-i18n="checkPhoneBtn">فحص الآن</button>
+            </div>
+            <div class="check-result" id="checkPhoneResult"></div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="addBlacklistTitle">إضافة رقم إلى قائمة الحظر</h3>
+            <form id="addBlacklistForm" class="field-grid">
+              <div class="field">
+                <label for="blPhone" data-i18n="phoneLabel">رقم الهاتف</label>
+                <input type="tel" id="blPhone" required placeholder="01xxxxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="blName" data-i18n="nameOptional">الاسم (اختياري)</label>
+                <input type="text" id="blName" />
+              </div>
+              <div class="field">
+                <label for="blRefusals" data-i18n="refusalsLabel">عدد مرات الرفض</label>
+                <input type="number" id="blRefusals" min="1" value="2" />
+              </div>
+              <div class="field">
+                <label for="blNote" data-i18n="noteLabel">ملاحظة</label>
+                <input type="text" id="blNote" />
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary" data-i18n="addBlacklistBtn">إضافة للقائمة</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="blacklist-stack" id="blacklistItems"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="rulesTitle">أوزان نقاط المخاطر (Risk Weights)</h2>
+            <button type="button" class="btn btn-sm" id="resetRulesBtn" data-i18n="resetRules">استعادة الافتراضي</button>
+          </div>
+          <div class="stack" id="rulesSliders" style="gap:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: WHATSAPP TEMPLATES ==================== -->
+    <section class="panel" id="panel-templates">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="templatesTitle">قوالب رسائل واتساب جاهزة للتحويل</h2>
+            <p class="card-sub" data-i18n="templatesSub">خصص رسائلك بأربع لهجات (مصري، خليجي، فصحى، إنجليزي) مع معاينة حية ونسخ فوري.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="tplDialectSelect" class="status-select">
+              <option value="EG">مصري عامي</option>
+              <option value="GCC">خليجي</option>
+              <option value="MSA">فصحى</option>
+              <option value="EN">English</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="resetTemplateBtn" data-i18n="resetTemplate">استعادة الافتراضي</button>
+            <button type="button" class="btn btn-sm btn-wa" id="copyTemplateBtn" data-i18n="copyTemplate">نسخ القالب</button>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="tplTypePills" style="margin-block-end:16px">
+          <button type="button" class="pill-btn active" data-tpltype="confirm" data-i18n="tplConfirm">تأكيد الطلب</button>
+          <button type="button" class="pill-btn" data-tpltype="followup" data-i18n="tplFollowup">متابعة عدم الرد</button>
+          <button type="button" class="pill-btn" data-tpltype="deposit" data-i18n="tplDeposit">طلب عربون</button>
+          <button type="button" class="pill-btn" data-tpltype="delivery" data-i18n="tplDelivery">يوم التوصيل</button>
+        </div>
+
+        <div class="template-layout">
+          <div>
+            <div class="var-chips" id="tplVarChips">
+              <button type="button" class="chip" data-var="{name}">{name}</button>
+              <button type="button" class="chip" data-var="{order_id}">{order_id}</button>
+              <button type="button" class="chip" data-var="{store_name}">{store_name}</button>
+              <button type="button" class="chip" data-var="{total}">{total}</button>
+              <button type="button" class="chip" data-var="{items}">{items}</button>
+              <button type="button" class="chip" data-var="{address}">{address}</button>
+            </div>
+            <div class="field">
+              <textarea id="tplEditor" rows="13" style="line-height:1.65;min-height:290px"></textarea>
+            </div>
+          </div>
+
+          <div class="wa-preview-frame">
+            <div class="wa-preview-header">
+              <div class="wa-avatar">SC</div>
+              <span id="waPreviewStoreName">SafiCOD</span>
+            </div>
+            <div class="wa-preview-body">
+              <div class="wa-bubble" id="waPreviewBubble"></div>
+              <div class="wa-time">10:42 ✓✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PRICING & LAUNCH ==================== -->
+    <section class="panel" id="panel-pricing">
+      <div class="roi-banner">
+        <div>
+          <strong data-i18n="roiBoxTitle" style="display:block;font-size:0.96rem;margin-block-end:3px">حاسبة العائد الشخصي لمتجرك</strong>
+          <span id="pricingRoiText" style="font-size:0.86rem;color:var(--ink-secondary)">—</span>
+        </div>
+        <div class="billing-toggle">
+          <button type="button" class="market-btn active" id="billMonthlyBtn" data-i18n="billMonthly">شهري</button>
+          <button type="button" class="market-btn" id="billAnnualBtn" data-i18n="billAnnual">سنوي (وفر 20%)</button>
+        </div>
+      </div>
+
+      <div style="margin-block-end:18px">
+        <h2 class="card-title" data-i18n="pricingTitle" style="font-size:1.3rem">تسعير ثابت واضح — بدون رسوم خفية لكل رسالة</h2>
+        <p class="card-sub" data-i18n="pricingSub">على عكس الأدوات التي تحاسبك على كل عميل أو كل رسالة، صافي كود يركز على حماية هامش الربح بسعر شهري ثابت.</p>
+      </div>
+
+      <div class="pricing-grid" id="pricingGrid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" data-i18n="gtmTitle">ملفات خطة السوق والإطلاق (مرفقة في المشروع)</h3>
+        </div>
+        <div class="gtm-grid" id="gtmDocsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="disclaimerFooter">
+      ملاحظة شفافة: بيانات السوق الأولية (الضرائب وعمولات البوابات والشحن) مستندة إلى مؤشرات 2026 المنشورة وقابلة للتعديل حسب عقود متجرك. الربط المباشر مع Shopify / Salla / Zid وWhatsApp Cloud API وبوابات الدفع يتطلب تفعيل خادم خلفي وحسابات التاجر.
+    </p>
+    <span class="num">SafiCOD v1.0 · 2026</span>
+  </footer>
+
+  <!-- Modal: Add Order -->
+  <div class="modal-backdrop" id="addOrderModal" role="dialog" aria-modal="true" aria-labelledby="addOrderTitle">
+    <div class="modal">
+      <h2 class="card-title" id="addOrderTitle" data-i18n="modalAddOrderTitle">إضافة طلب جديد للفحص</h2>
+      <form id="addOrderForm" class="field-grid" style="margin-block-start:14px">
+        <div class="field">
+          <label for="newOrdId">ID</label>
+          <input type="text" id="newOrdId" required placeholder="ORD-5001" />
+        </div>
+        <div class="field">
+          <label for="newOrdCustomer">Customer</label>
+          <input type="text" id="newOrdCustomer" required />
+        </div>
+        <div class="field">
+          <label for="newOrdPhone">Phone</label>
+          <input type="tel" id="newOrdPhone" required placeholder="010xxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="newOrdCity">City / Governorate</label>
+          <input type="text" id="newOrdCity" required />
+        </div>
+        <div class="field full">
+          <label for="newOrdAddress">Full Address</label>
+          <input type="text" id="newOrdAddress" required />
+        </div>
+        <div class="field full">
+          <label for="newOrdItems">Items</label>
+          <input type="text" id="newOrdItems" required />
+        </div>
+        <div class="field">
+          <label for="newOrdTotal">Total</label>
+          <input type="number" id="newOrdTotal" min="1" required />
+        </div>
+        <div class="field">
+          <label for="newOrdPay">Payment Method</label>
+          <select id="newOrdPay">
+            <option value="COD">COD</option>
+            <option value="CARD">CARD (Prepaid)</option>
+            <option value="BNPL">BNPL / Wallet</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="newOrdPrior">Prior Delivered Orders</label>
+          <input type="number" id="newOrdPrior" min="0" value="0" />
+        </div>
+        <div class="field full modal-actions">
+          <button type="button" class="btn" data-close-modal="addOrderModal" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="save">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Import CSV -->
+  <div class="modal-backdrop" id="csvModal" role="dialog" aria-modal="true" aria-labelledby="csvTitle">
+    <div class="modal">
+      <h2 class="card-title" id="csvTitle" data-i18n="modalCsvTitle">استيراد طلبات من CSV</h2>
+      <p class="card-sub" data-i18n="modalCsvHint">الأعمدة المدعومة: id, customer, phone, city, address, items, total, paymentMethod (COD/CARD/BNPL), priorDeliveredOrders</p>
+      <div class="field" style="margin-block-start:12px">
+        <input type="file" id="csvFileInput" accept=".csv,text/csv" />
+      </div>
+      <div class="field" style="margin-block-start:10px">
+        <textarea id="csvPasteArea" rows="7" placeholder="id,customer,phone,city,address,items,total,paymentMethod,priorDeliveredOrders&#10;ORD-99,Omar,01011122233,Cairo,12 Abbas El Akkad apt 4,Jacket,1150,COD,0"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close-modal="csvModal" data-i18n="cancel">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="csvImportConfirmBtn" data-i18n="importNow">استيراد الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/**
+ * SafiCOD Core Engine — Pure, testable financial & COD risk logic.
+ * Works both in the browser (window.SafiEngine) and in Node.js (ESM / CJS).
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  if (root) {
+    root.SafiEngine = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function num(v, fallback = 0) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function clamp(v, min, max) {
+    return Math.min(max, Math.max(min, v));
+  }
+
+  /**
+   * Computes true unit economics for a MENA / global e-commerce store mixing
+   * Cash-on-Delivery (COD), prepaid cards/wallets, and BNPL.
+   *
+   * Key accounting insight:
+   * - If prices are VAT-inclusive (standard in Egypt, KSA, UAE), platform ROAS
+   *   divides gross tax-inclusive checkout value by ad spend, overstating profitability.
+   * - Every RTO (Return-to-Origin) order yields zero revenue while incurring
+   *   outbound shipping + return shipping + packaging/restock loss + ad spend!
+   */
+  function calculateUnitEconomics(input) {
+    const orders = Math.max(1, Math.round(num(input.monthlyOrders, 1000)));
+    const aovGross = Math.max(0.01, num(input.aov, 1000));
+    const vatPct = clamp(num(input.vatPct, 0), 0, 50) / 100;
+    const vatInclusive = input.vatInclusive !== false;
+    const cogs = Math.max(0, num(input.cogs, 0));
+    const packaging = Math.max(0, num(input.packaging, 0));
+
+    // Payment mix (normalized to sum to 100%)
+    const rawCod = Math.max(0, num(input.codSharePct, 70));
+    const rawCard = Math.max(0, num(input.cardSharePct, 20));
+    const rawBnpl = Math.max(0, num(input.bnplSharePct, 10));
+    const rawMixTotal = rawCod + rawCard + rawBnpl || 100;
+    const codShare = rawCod / rawMixTotal;
+    const cardShare = rawCard / rawMixTotal;
+    const bnplShare = rawBnpl / rawMixTotal;
+
+    // Shipping & COD fees
+    const shipOutbound = Math.max(0, num(input.shipOutbound, 0));
+    const shipReturn = Math.max(0, num(input.shipReturn, 0));
+    const restockLoss = Math.max(0, num(input.restockLoss, 0));
+    const codFeeFixed = Math.max(0, num(input.codFeeFixed, 0));
+    const codFeePct = clamp(num(input.codFeePct, 0), 0, 20) / 100;
+
+    // Prepaid card / wallet & BNPL fees
+    const cardFeePct = clamp(num(input.cardFeePct, 0), 0, 20) / 100;
+    const cardFeeFixed = Math.max(0, num(input.cardFeeFixed, 0));
+    const bnplFeePct = clamp(num(input.bnplFeePct, 0), 0, 30) / 100;
+    const bnplFeeFixed = Math.max(0, num(input.bnplFeeFixed, 0));
+
+    // Return-to-Origin (RTO) & Prepaid Return rates
+    const codRtoRate = clamp(num(input.codRtoPct, 25), 0, 95) / 100;
+    const prepaidReturnRate = clamp(num(input.prepaidReturnPct, 4), 0, 95) / 100;
+
+    // Blended delivery failure rate across all shipped orders
+    const codOrders = orders * codShare;
+    const cardOrders = orders * cardShare;
+    const bnplOrders = orders * bnplShare;
+
+    const codRtoOrders = codOrders * codRtoRate;
+    const prepaidReturnedOrders = (cardOrders + bnplOrders) * prepaidReturnRate;
+    const totalReturnedOrders = codRtoOrders + prepaidReturnedOrders;
+    const deliveredOrders = Math.max(0.0001, orders - totalReturnedOrders);
+    const blendedRtoRate = totalReturnedOrders / orders;
+    const deliveryRate = deliveredOrders / orders;
+
+    // Revenue ex-VAT per delivered order
+    const exVatAov = vatInclusive ? aovGross / (1 + vatPct) : aovGross;
+    const vatPerOrder = vatInclusive ? aovGross - exVatAov : aovGross * vatPct;
+    const grossCheckoutPerOrder = vatInclusive ? aovGross : aovGross * (1 + vatPct);
+
+    // Variable cost per delivered order (when sale actually succeeds)
+    const deliveredCodShare = (codOrders * (1 - codRtoRate)) / deliveredOrders;
+    const deliveredCardShare = (cardOrders * (1 - prepaidReturnRate)) / deliveredOrders;
+    const deliveredBnplShare = (bnplOrders * (1 - prepaidReturnRate)) / deliveredOrders;
+
+    const codFeePerDelivered = codFeeFixed + aovGross * codFeePct;
+    const cardFeePerDelivered = cardFeeFixed + aovGross * cardFeePct;
+    const bnplFeePerDelivered = bnplFeeFixed + aovGross * bnplFeePct;
+
+    const blendedPaymentFeePerDelivered =
+      deliveredCodShare * codFeePerDelivered +
+      deliveredCardShare * cardFeePerDelivered +
+      deliveredBnplShare * bnplFeePerDelivered;
+
+    // Contribution per delivered order BEFORE RTO loss & ad spend
+    const contributionBeforeRtoAndAds =
+      exVatAov - cogs - packaging - shipOutbound - blendedPaymentFeePerDelivered;
+
+    // Cost of a single returned (RTO) parcel
+    const rtoCostPerFailedParcel = shipOutbound + shipReturn + packaging + restockLoss;
+
+    // Total monthly figures
+    const monthlyGrossPlaced = orders * grossCheckoutPerOrder;
+    const monthlyDeliveredGross = deliveredOrders * grossCheckoutPerOrder;
+    const monthlyDeliveredExVat = deliveredOrders * exVatAov;
+    const monthlyVatPayable = deliveredOrders * vatPerOrder;
+    const monthlyCogs = deliveredOrders * cogs;
+    const monthlyPackagingDelivered = deliveredOrders * packaging;
+    const monthlyShipDelivered = deliveredOrders * shipOutbound;
+    const monthlyPaymentFees = deliveredOrders * blendedPaymentFeePerDelivered;
+
+    // Direct logistics & packaging loss from failed deliveries (RTO)
+    const monthlyRtoLogisticsLoss = totalReturnedOrders * rtoCostPerFailedParcel;
+    // Lost gross profit margin is tracked separately as opportunity cost
+    const monthlyRtoLostRevenue = totalReturnedOrders * exVatAov;
+
+    // Ad spend (cost per placed order, i.e., what Meta/TikTok/Snap reports)
+    const adSpendPerPlacedOrder = Math.max(0, num(input.adSpendPerOrder, 0));
+    const monthlyAdSpend = orders * adSpendPerPlacedOrder;
+    const adSpendPerDeliveredOrder = monthlyAdSpend / deliveredOrders;
+    // Ad spend wasted specifically on orders that came back RTO
+    const monthlyAdSpendOnRto = totalReturnedOrders * adSpendPerPlacedOrder;
+
+    // Fixed monthly ops overhead (optional)
+    const monthlyOverhead = Math.max(0, num(input.monthlyOverhead, 0));
+
+    // Total contribution before fixed overhead
+    const monthlyContributionBeforeAds =
+      deliveredOrders * contributionBeforeRtoAndAds - monthlyRtoLogisticsLoss;
+
+    const monthlyNetProfit =
+      monthlyContributionBeforeAds - monthlyAdSpend - monthlyOverhead;
+
+    const netProfitPerPlacedOrder = monthlyNetProfit / orders;
+    const netProfitPerDeliveredOrder = monthlyNetProfit / deliveredOrders;
+    const netMarginOnExVatPct =
+      monthlyDeliveredExVat > 0 ? (monthlyNetProfit / monthlyDeliveredExVat) * 100 : 0;
+
+    // Reported platform ROAS vs True Delivered Net ROAS
+    const reportedRoas = monthlyAdSpend > 0 ? monthlyGrossPlaced / monthlyAdSpend : 0;
+    const deliveredRoas = monthlyAdSpend > 0 ? monthlyDeliveredExVat / monthlyAdSpend : 0;
+
+    // Exact Break-Even CPA (per PLACED order) & Break-Even ROAS (measured on gross placed revenue)
+    // At break-even: monthlyContributionBeforeAds - monthlyOverhead = orders * beCpa
+    const breakEvenAdBudget = monthlyContributionBeforeAds - monthlyOverhead;
+    const breakEvenCpaPerPlaced = breakEvenAdBudget / orders;
+    const breakEvenRoasPlaced =
+      breakEvenAdBudget > 0 ? monthlyGrossPlaced / breakEvenAdBudget : Infinity;
+
+    // Also compute Break-Even ROAS ignoring RTO & VAT (the naive Meta Ads Manager trap)
+    const naiveProfitPerOrder = aovGross - cogs - packaging - shipOutbound;
+    const naiveBreakEvenRoas =
+      naiveProfitPerOrder > 0 ? aovGross / naiveProfitPerOrder : Infinity;
+
+    return {
+      orders,
+      codOrders,
+      cardOrders,
+      bnplOrders,
+      deliveredOrders,
+      totalReturnedOrders,
+      codRtoOrders,
+      prepaidReturnedOrders,
+      blendedRtoPct: blendedRtoRate * 100,
+      deliveryRatePct: deliveryRate * 100,
+      exVatAov,
+      vatPerOrder,
+      grossCheckoutPerOrder,
+      rtoCostPerFailedParcel,
+      blendedPaymentFeePerDelivered,
+      contributionBeforeRtoAndAds,
+      adSpendPerPlacedOrder,
+      adSpendPerDeliveredOrder,
+      netProfitPerPlacedOrder,
+      netProfitPerDeliveredOrder,
+      netMarginOnExVatPct,
+      monthlyGrossPlaced,
+      monthlyDeliveredGross,
+      monthlyDeliveredExVat,
+      monthlyVatPayable,
+      monthlyCogs,
+      monthlyPackagingDelivered,
+      monthlyShipDelivered,
+      monthlyPaymentFees,
+      monthlyRtoLogisticsLoss,
+      monthlyRtoLostRevenue,
+      monthlyAdSpend,
+      monthlyAdSpendOnRto,
+      monthlyTotalRtoDrain: monthlyRtoLogisticsLoss + monthlyAdSpendOnRto,
+      monthlyOverhead,
+      monthlyContributionBeforeAds,
+      monthlyNetProfit,
+      annualRtoDrain: (monthlyRtoLogisticsLoss + monthlyAdSpendOnRto) * 12,
+      reportedRoas,
+      deliveredRoas,
+      breakEvenCpaPerPlaced,
+      breakEvenRoasPlaced,
+      naiveBreakEvenRoas,
+      isProfitable: monthlyNetProfit >= 0,
+      paymentMixNormalized: {
+        codPct: codShare * 100,
+        cardPct: cardShare * 100,
+        bnplPct: bnplShare * 100,
+      },
+    };
+  }
+
+  /**
+   * Simulates profit recovery by reducing COD RTO and shifting a share of COD
+   * orders to prepaid (e.g., partial deposit or card incentive).
+   */
+  function simulateRecovery(baseInput, targetCodRtoPct, shiftCodToPrepaidPct) {
+    const base = calculateUnitEconomics(baseInput);
+    const currentCodPct = base.paymentMixNormalized.codPct;
+    const shiftAmount = clamp(num(shiftCodToPrepaidPct, 0), 0, currentCodPct);
+
+    const improvedInput = {
+      ...baseInput,
+      codRtoPct: clamp(num(targetCodRtoPct, baseInput.codRtoPct), 0, 95),
+      codSharePct: currentCodPct - shiftAmount,
+      cardSharePct: base.paymentMixNormalized.cardPct + shiftAmount,
+      bnplSharePct: base.paymentMixNormalized.bnplPct,
+    };
+
+    const improved = calculateUnitEconomics(improvedInput);
+    const monthlyProfitDelta = improved.monthlyNetProfit - base.monthlyNetProfit;
+    const annualProfitDelta = monthlyProfitDelta * 12;
+    const savedOrdersPerMonth = Math.max(
+      0,
+      base.totalReturnedOrders - improved.totalReturnedOrders
+    );
+
+    return {
+      base,
+      improved,
+      monthlyProfitDelta,
+      annualProfitDelta,
+      savedOrdersPerMonth,
+      rtoDropPts: base.blendedRtoPct - improved.blendedRtoPct,
+      breakEvenRoasDrop:
+        Number.isFinite(base.breakEvenRoasPlaced) &&
+        Number.isFinite(improved.breakEvenRoasPlaced)
+          ? base.breakEvenRoasPlaced - improved.breakEvenRoasPlaced
+          : 0,
+    };
+  }
+
+  /**
+   * Normalizes phone numbers for Egypt (20), Saudi Arabia (966), UAE (971), or generic E.164.
+   */
+  function normalizePhone(rawPhone, market) {
+    const cleaned = String(rawPhone || '').replace(/[^\d+]/g, '');
+    let digits = cleaned.replace(/^\+/, '');
+    if (digits.startsWith('00')) digits = digits.slice(2);
+
+    if (market === 'EG') {
+      if (digits.startsWith('01') && digits.length === 11) {
+        return '20' + digits.slice(1);
+      }
+      if (digits.startsWith('1') && digits.length === 10) {
+        return '20' + digits;
+      }
+      return digits;
+    }
+
+    if (market === 'SA') {
+      if (digits.startsWith('05') && digits.length === 10) {
+        return '966' + digits.slice(1);
+      }
+      if (digits.startsWith('5') && digits.length === 9) {
+        return '966' + digits;
+      }
+      return digits;
+    }
+
+    if (market === 'AE') {
+      if (digits.startsWith('05') && digits.length === 10) {
+        return '971' + digits.slice(1);
+      }
+      if (digits.startsWith('5') && digits.length === 9) {
+        return '971' + digits;
+      }
+      return digits;
+    }
+
+    return digits;
+  }
+
+  function isValidMobile(normalized, market) {
+    if (!normalized) return false;
+    if (market === 'EG') return /^201[0125]\d{8}$/.test(normalized);
+    if (market === 'SA') return /^9665\d{8}$/.test(normalized);
+    if (market === 'AE') return /^9715\d{8}$/.test(normalized);
+    return normalized.length >= 8 && normalized.length <= 15;
+  }
+
+  const REMOTE_ZONES = {
+    EG: [
+      'سوهاج', 'قنا', 'أسوان', 'الأقصر', 'أسيوط', 'المنيا', 'مطروح', 'الوادي',
+      'شمال سيناء', 'جنوب سيناء', 'البحر الأحمر', 'الغردقة', 'شرم الشيخ',
+      'sohag', 'qena', 'aswan', 'luxor', 'asyut', 'minya', 'matrouh', 'sinai', 'red sea',
+    ],
+    SA: [
+      'جازان', 'نجران', 'الباحة', 'تبوك', 'الجوف', 'عرعر', 'حفر الباطن', 'بيشة',
+      'jazan', 'najran', 'tabuk', 'arar', 'hafr', 'jouf', 'baha', 'remote',
+    ],
+    AE: [
+      'الفجيرة', 'رأس الخيمة', 'أم القيوين', 'الذيد', 'حتا', 'ليوا', 'غياثي',
+      'fujairah', 'rak', 'ras al khaimah', 'umm al quwain', 'hatta', 'liwa',
+    ],
+    US: ['alaska', 'hawaii', 'puerto rico', 'rural'],
+  };
+
+  /**
+   * Explainable COD RTO Risk Scoring Engine (0–100).
+   * Returns { score, level, reasons[] } where reasons are stable i18n keys + params.
+   */
+  function scoreOrder(order, context) {
+    const market = (context && context.market) || 'EG';
+    const avgAov = Math.max(1, num(context && context.avgAov, 1000));
+    const blacklistSet =
+      context && context.blacklistPhones instanceof Set
+        ? context.blacklistPhones
+        : new Set((context && context.blacklistPhones) || []);
+    const duplicateCounts = (context && context.duplicateCounts) || {};
+    const weights = Object.assign(
+      {
+        blacklist: 65,
+        invalidPhone: 35,
+        shortAddress: 22,
+        noLandmark: 10,
+        highValue: 18,
+        duplicatePhone: 20,
+        remoteZone: 14,
+        firstTimeCod: 10,
+      },
+      (context && context.weights) || {}
+    );
+
+    const payment = String(order.paymentMethod || 'COD').toUpperCase();
+    const normalizedPhone = normalizePhone(order.phone, market);
+    const reasons = [];
+    let score = 0;
+
+    // Prepaid orders have minimal RTO risk
+    if (payment !== 'COD') {
+      return {
+        score: 6,
+        level: 'low',
+        normalizedPhone,
+        reasons: [{ key: 'reason_prepaid' }],
+      };
+    }
+
+    if (normalizedPhone && blacklistSet.has(normalizedPhone)) {
+      score += weights.blacklist;
+      reasons.push({ key: 'reason_blacklist', pts: weights.blacklist });
+    }
+
+    if (!isValidMobile(normalizedPhone, market)) {
+      score += weights.invalidPhone;
+      reasons.push({ key: 'reason_invalid_phone', pts: weights.invalidPhone });
+    }
+
+    const address = String(order.address || '').trim();
+    if (address.length < 18) {
+      score += weights.shortAddress;
+      reasons.push({ key: 'reason_short_address', pts: weights.shortAddress });
+    } else if (!/\d|شقة|دور|عمارة|بناية|فيلا|شارع|مقابل|بجوار|apt|floor|bldg|villa|st|near|flat/i.test(address)) {
+      score += weights.noLandmark;
+      reasons.push({ key: 'reason_no_landmark', pts: weights.noLandmark });
+    }
+
+    const total = num(order.total, 0);
+    if (total >= avgAov * 2.0) {
+      score += weights.highValue;
+      reasons.push({ key: 'reason_high_value', pts: weights.highValue });
+    }
+
+    if (normalizedPhone && (duplicateCounts[normalizedPhone] || 0) > 1) {
+      score += weights.duplicatePhone;
+      reasons.push({
+        key: 'reason_duplicate_phone',
+        pts: weights.duplicatePhone,
+        count: duplicateCounts[normalizedPhone],
+      });
+    }
+
+    const regionText = (String(order.city || '') + ' ' + address).toLowerCase();
+    const remoteList = REMOTE_ZONES[market] || [];
+    if (remoteList.some((z) => regionText.includes(z.toLowerCase()))) {
+      score += weights.remoteZone;
+      reasons.push({ key: 'reason_remote_zone', pts: weights.remoteZone });
+    }
+
+    const priorOrders = num(order.priorDeliveredOrders, 0);
+    if (priorOrders === 0) {
+      score += weights.firstTimeCod;
+      reasons.push({ key: 'reason_first_time', pts: weights.firstTimeCod });
+    } else if (priorOrders >= 2) {
+      score = Math.max(0, score - 18);
+      reasons.push({ key: 'reason_repeat_buyer', pts: -18 });
+    }
+
+    score = clamp(Math.round(score), 0, 100);
+    const level = score >= 55 ? 'high' : score >= 28 ? 'medium' : 'low';
+
+    return { score, level, normalizedPhone, reasons };
+  }
+
+  function renderTemplate(template, vars) {
+    return String(template || '').replace(/\{(\w+)\}/g, function (_, key) {
+      return vars && vars[key] !== undefined && vars[key] !== null
+        ? String(vars[key])
+        : '';
+    });
+  }
+
+  function buildWhatsAppUrl(phone, market, message) {
+    const normalized = normalizePhone(phone, market);
+    if (!normalized) return '#';
+    return 'https://wa.me/' + encodeURIComponent(normalized) + '?text=' + encodeURIComponent(message || '');
+  }
+
+  /**
+   * RFC-4180 aware CSV parser (handles quoted commas & newlines).
+   */
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    const s = String(text || '').replace(/^\uFEFF/, '');
+
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      const next = s[i + 1];
+
+      if (inQuotes) {
+        if (ch === '"' && next === '"') {
+          field += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(field.trim());
+          field = '';
+        } else if (ch === '\r' && next === '\n') {
+          row.push(field.trim());
+          rows.push(row);
+          row = [];
+          field = '';
+          i++;
+        } else if (ch === '\n' || ch === '\r') {
+          row.push(field.trim());
+          rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += ch;
+        }
+      }
+    }
+    if (field.length > 0 || row.length > 0) {
+      row.push(field.trim());
+      rows.push(row);
+    }
+    return rows.filter((r) => r.some((cell) => cell !== ''));
+  }
+
+  /**
+   * CSV serializer with spreadsheet formula-injection neutralization.
+   */
+  function escapeCsvCell(val) {
+    let str = val === null || val === undefined ? '' : String(val);
+    if (/^[=+\-@\t\r]/.test(str)) {
+      str = "'" + str;
+    }
+    if (/[",\r\n]/.test(str)) {
+      return '"' + str.replace(/"/g, '""') + '"';
+    }
+    return str;
+  }
+
+  function toCsv(rows, headers) {
+    const lines = [];
+    if (headers && headers.length) {
+      lines.push(headers.map(escapeCsvCell).join(','));
+    }
+    for (const r of rows) {
+      lines.push(r.map(escapeCsvCell).join(','));
+    }
+    return lines.join('\r\n');
+  }
+
+  return {
+    calculateUnitEconomics,
+    simulateRecovery,
+    normalizePhone,
+    isValidMobile,
+    scoreOrder,
+    renderTemplate,
+    buildWhatsAppUrl,
+    parseCsv,
+    escapeCsvCell,
+    toCsv,
+  };
+});
+
+</script>
+<script>
+/**
+ * SafiCOD 2026 Market Presets, Bilingual Dictionary (AR/EN),
+ * Dialects Templates, and Realistic Sample Orders.
+ *
+ * Preset rates reflect publicly published December 2026 benchmarks
+ * (editable by the merchant inside the calculator).
+ */
+window.SafiData = (function () {
+  'use strict';
+
+  const MARKET_PRESETS = {
+    EG: {
+      code: 'EG',
+      currency: 'EGP',
+      currencyLabel: { ar: 'ج.م', en: 'EGP' },
+      name: { ar: 'مصر (Egypt)', en: 'Egypt (EGP)' },
+      flag: 'EG',
+      vatPct: 14,
+      vatInclusive: true,
+      aov: 950,
+      monthlyOrders: 1200,
+      cogs: 360,
+      packaging: 22,
+      shipOutbound: 62,
+      shipReturn: 62,
+      restockLoss: 15,
+      codSharePct: 78,
+      cardSharePct: 16,
+      bnplSharePct: 6,
+      codFeePct: 0,
+      codFeeFixed: 10,
+      cardFeePct: 2.75,
+      cardFeeFixed: 3,
+      bnplFeePct: 1.5,
+      bnplFeeFixed: 0,
+      codRtoPct: 28,
+      prepaidReturnPct: 4,
+      adSpendPerOrder: 145,
+      monthlyOverhead: 25000,
+      defaultDialect: 'EG',
+      benchmarkNote: {
+        ar: 'مؤشرات 2026: ضريبة القيمة المضافة \u206614%\u2069 · \u2066Paymob/Kashier\u2069 حوالي \u20662.75% + 3\u2069 ج.م · مرتجعات \u2066COD\u2069 غير المؤكدة \u206622–35%\u2069 · تكلفة \u2066CPM\u2069 ميتا \u206645–145\u2069 ج.م.',
+        en: '2026 benchmarks: 14% VAT · Paymob/Kashier ~2.75% + 3 EGP · Unmanaged COD RTO 22–35% · Meta CPM 45–145 EGP.',
+      },
+      gatewayLabels: {
+        card: { ar: 'بطاقات (Paymob / Kashier)', en: 'Cards (Paymob / Kashier)' },
+        bnpl: { ar: 'محافظ / ميزة / فوري', en: 'Wallets / Meeza / Fawry' },
+      },
+      fxToUsd: 0.02,
+      sampleStoreName: 'دار النور للأزياء',
+    },
+    SA: {
+      code: 'SA',
+      currency: 'SAR',
+      currencyLabel: { ar: 'ر.س', en: 'SAR' },
+      name: { ar: 'السعودية (KSA)', en: 'Saudi Arabia (SAR)' },
+      flag: 'SA',
+      vatPct: 15,
+      vatInclusive: true,
+      aov: 245,
+      monthlyOrders: 900,
+      cogs: 78,
+      packaging: 7,
+      shipOutbound: 24,
+      shipReturn: 18,
+      restockLoss: 5,
+      codSharePct: 36,
+      cardSharePct: 38,
+      bnplSharePct: 26,
+      codFeePct: 0,
+      codFeeFixed: 10,
+      cardFeePct: 1.0,
+      cardFeeFixed: 1,
+      bnplFeePct: 6.9,
+      bnplFeeFixed: 1.5,
+      codRtoPct: 21,
+      prepaidReturnPct: 5,
+      adSpendPerOrder: 38,
+      monthlyOverhead: 8500,
+      defaultDialect: 'GCC',
+      benchmarkNote: {
+        ar: 'مؤشرات 2026: ضريبة \u206615%\u2069 · مدى \u20661% + 1\u2069 ر.س (سقف ساما \u20661.75%\u2069) · تابي/تمارا \u2066~6.9% + 1.5\u2069 ر.س (عقد مخصص) · مرتجعات \u2066COD\u2069 \u206615–25%\u2069.',
+        en: '2026 benchmarks: 15% VAT · Mada 1% + 1 SAR (SAMA cap 1.75%) · Tabby/Tamara ~6.9% + 1.5 SAR (contract varies) · COD RTO 15–25%.',
+      },
+      gatewayLabels: {
+        card: { ar: 'مدى / بطاقات (Mada / Telr)', en: 'Mada / Cards (Telr)' },
+        bnpl: { ar: 'تابي / تمارا (BNPL)', en: 'Tabby / Tamara (BNPL)' },
+      },
+      fxToUsd: 0.2666,
+      sampleStoreName: 'عطور الرياض',
+    },
+    AE: {
+      code: 'AE',
+      currency: 'AED',
+      currencyLabel: { ar: 'د.إ', en: 'AED' },
+      name: { ar: 'الإمارات (UAE)', en: 'UAE (AED)' },
+      flag: 'AE',
+      vatPct: 5,
+      vatInclusive: true,
+      aov: 280,
+      monthlyOrders: 750,
+      cogs: 88,
+      packaging: 8,
+      shipOutbound: 18,
+      shipReturn: 15,
+      restockLoss: 5,
+      codSharePct: 30,
+      cardSharePct: 48,
+      bnplSharePct: 22,
+      codFeePct: 0,
+      codFeeFixed: 10,
+      cardFeePct: 2.9,
+      cardFeeFixed: 1,
+      bnplFeePct: 6.9,
+      bnplFeeFixed: 1,
+      codRtoPct: 14,
+      prepaidReturnPct: 4,
+      adSpendPerOrder: 48,
+      monthlyOverhead: 9500,
+      defaultDialect: 'GCC',
+      benchmarkNote: {
+        ar: 'مؤشرات 2026: ضريبة \u20665%\u2069 · \u2066Stripe UAE 2.9% + 1\u2069 د.إ · تابي/تمارا \u2066~6.9% + 1\u2069 د.إ (تختلف حسب العقد) · مرتجعات \u2066COD\u2069 \u206610–18%\u2069.',
+        en: '2026 benchmarks: 5% VAT · Stripe UAE 2.9% + 1 AED · Tabby/Tamara ~6.9% + 1 AED (contract varies) · COD RTO 10–18%.',
+      },
+      gatewayLabels: {
+        card: { ar: 'بطاقات (Stripe / Telr)', en: 'Cards (Stripe / Telr)' },
+        bnpl: { ar: 'تابي / تمارا (BNPL)', en: 'Tabby / Tamara (BNPL)' },
+      },
+      fxToUsd: 0.2723,
+      sampleStoreName: 'Al Noor Studio',
+    },
+    US: {
+      code: 'US',
+      currency: 'USD',
+      currencyLabel: { ar: '$', en: 'USD' },
+      name: { ar: 'عالمي (USD)', en: 'Global (USD)' },
+      flag: 'GL',
+      vatPct: 0,
+      vatInclusive: false,
+      aov: 68,
+      monthlyOrders: 1000,
+      cogs: 20,
+      packaging: 2.5,
+      shipOutbound: 6.5,
+      shipReturn: 5.5,
+      restockLoss: 1.5,
+      codSharePct: 18,
+      cardSharePct: 68,
+      bnplSharePct: 14,
+      codFeePct: 0,
+      codFeeFixed: 2.5,
+      cardFeePct: 2.9,
+      cardFeeFixed: 0.3,
+      bnplFeePct: 5.99,
+      bnplFeeFixed: 0.3,
+      codRtoPct: 16,
+      prepaidReturnPct: 5,
+      adSpendPerOrder: 16,
+      monthlyOverhead: 2500,
+      defaultDialect: 'EN',
+      benchmarkNote: {
+        ar: 'مؤشر عالمي: Stripe 2.9% + $0.30 · الدفع الآجل BNPL ~5.99% + $0.30 · مناسب للمتاجر العابرة للحدود.',
+        en: 'Global baseline: Stripe 2.9% + $0.30 · BNPL ~5.99% + $0.30 · Useful for cross-border stores.',
+      },
+      gatewayLabels: {
+        card: { ar: 'بطاقات (Stripe)', en: 'Cards (Stripe)' },
+        bnpl: { ar: 'BNPL (Klarna/Afterpay)', en: 'BNPL (Klarna/Afterpay)' },
+      },
+      fxToUsd: 1,
+      sampleStoreName: 'Northline Goods',
+    },
+  };
+
+  const DEFAULT_TEMPLATES = {
+    EG: {
+      label: { ar: 'مصري عامي', en: 'Egyptian Arabic' },
+      confirm:
+        'أهلاً بحضرتك يا {name} 👋\nشكراً لطلبك من {store_name}!\n\nرقم الطلب: {order_id}\nالمنتجات: {items}\nالإجمالي عند الاستلام: {total}\nالعنوان: {address}\n\nممكن تأكد علينا إن الطلب تمام والشحن يطلع النهاردة؟\n1️⃣ تأكيد الطلب\n2️⃣ تعديل العنوان\n3️⃣ إلغاء الطلب',
+      followup:
+        'مساء الخير يا {name}، لسه ما استلمناش تأكيد طلبك رقم {order_id} ({total}) من {store_name}.\nعشان نحجزلك القطع ونشحنها في أسرع وقت، ابعتلنا رقم 1 للتأكيد أو لو محتاج تغير معاد الاستلام 🙏',
+      deposit:
+        'أهلاً يا {name}، شكراً لطلبك رقم {order_id} بقيمة {total} من {store_name}.\nللطلبات فوق الحد المسموح، بنأكد الشحن بتحويل عربون بسيط للشحن (يتخصم من الإجمالي عند الاستلام) عبر إنستاباي أو فودافون كاش. تحب نبعتلك البيانات؟',
+      delivery:
+        'صباح الخير يا {name} 🚚\nطلبك رقم {order_id} من {store_name} مع المندوب النهاردة!\nالمبلغ المطلوب عند الاستلام: {total}\nبرجاء تجهيز المبلغ والرد على مكالمة المندوب، ولو في أي تعديل بلغنا فوراً.',
+    },
+    GCC: {
+      label: { ar: 'خليجي', en: 'Gulf Arabic' },
+      confirm:
+        'حياك الله {name} 👋\nشكراً لطلبك من {store_name}.\n\nرقم الطلب: {order_id}\nالطلب: {items}\nالمبلغ عند الاستلام: {total}\nالعنوان: {address}\n\nنأمل تأكيد الطلب لنتمكن من شحنه اليوم:\n1️⃣ تأكيد وشحن\n2️⃣ تعديل العنوان\n3️⃣ إلغاء الطلب',
+      followup:
+        'يا هلا {name}، بانتظار تأكيدك للطلب رقم {order_id} بقيمة {total} من {store_name}.\nرد بـ 1 لتجهيز الشحنة اليوم أو أخبرنا بالوقت المناسب لك.',
+      deposit:
+        'حياك الله {name}، لتأكيد شحن الطلب رقم {order_id} بقيمة {total} يرجى تحويل عربون رمزي أو الدفع الإلكتروني عبر مدى/تابي مع خصم إضافي 5%. هل يناسبك نرسل رابط الدفع؟',
+      delivery:
+        'مرحباً {name} 🚚\nطلبك رقم {order_id} من {store_name} خرج للتوصيل اليوم.\nالمبلغ المطلوب: {total}\nنرجو الرد على اتصال المندوب لضمان الاستلام في الوقت المحدد.',
+    },
+    MSA: {
+      label: { ar: 'فصحى', en: 'Modern Standard' },
+      confirm:
+        'مرحباً {name}،\nنشكرك على طلبك من {store_name}.\n\nرقم الطلب: {order_id}\nالتفاصيل: {items}\nالمبلغ عند الاستلام: {total}\nالعنوان: {address}\n\nيرجى الرد بالرقم:\n1 — تأكيد الطلب للشحن\n2 — تعديل العنوان\n3 — إلغاء الطلب',
+      followup:
+        'تحية طيبة {name}، نود تذكيرك بتأكيد طلبك رقم {order_id} ({total}) لدى {store_name} حتى يتسنى لنا تجهيزه وشحنه.',
+      deposit:
+        'مرحباً {name}، لتثبيت طلبك رقم {order_id} ({total}) وتقليل مدة المعالجة، يمكنك دفع عربون الشحن أو التحويل للدفع المسبق مع خصم 5%. هل ترغب برابط الدفع؟',
+      delivery:
+        'مرحباً {name}، طلبك رقم {order_id} من {store_name} في طريقه إليك اليوم. المبلغ المستحق عند الاستلام: {total}. يرجى إبقاء الهاتف متاحاً.',
+    },
+    EN: {
+      label: { ar: 'English', en: 'English' },
+      confirm:
+        'Hi {name} 👋\nThanks for ordering from {store_name}!\n\nOrder: {order_id}\nItems: {items}\nCash on Delivery: {total}\nAddress: {address}\n\nPlease reply to dispatch today:\n1 - Confirm order\n2 - Update address\n3 - Cancel order',
+      followup:
+        'Hi {name}, we are still waiting to confirm your COD order {order_id} ({total}) from {store_name}. Reply 1 to ship today, or let us know if you need a different time.',
+      deposit:
+        'Hi {name}, to lock in your high-value COD order {order_id} ({total}) from {store_name}, we require a small shipping deposit (deducted at delivery) — or switch to prepaid for 5% off. Would you like the link?',
+      delivery:
+        'Hi {name} 🚚 Your order {order_id} from {store_name} is out for delivery today! Exact cash due: {total}. Please answer the courier call so we avoid a missed attempt.',
+    },
+  };
+
+  const SAMPLE_ORDERS = {
+    EG: [
+      {
+        id: 'ORD-4821',
+        customer: 'أحمد محمود',
+        phone: '01012345678',
+        city: 'القاهرة - مدينة نصر',
+        address: '14 شارع مصطفى النحاس، عمارة 7، الدور 3، شقة 12 بجوار التوحيد والنور',
+        items: 'هودي قطن أسود (L) + بنطلون كارجو',
+        total: 1290,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 3,
+        status: 'pending',
+      },
+      {
+        id: 'ORD-4822',
+        customer: 'كريم طارق',
+        phone: '01199887766',
+        city: 'سوهاج',
+        address: 'سوهاج وسط البلد',
+        items: 'طقم شتوي فاخر × 2 + كوتشي أبيض',
+        total: 2650,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'pending',
+      },
+      {
+        id: 'ORD-4823',
+        customer: 'سارة حسن',
+        phone: '01234567890',
+        city: 'الإسكندرية - سموحة',
+        address: '28 شارع فوزي معاذ، برج النيل، الدور 5 شقة 9',
+        items: 'جاكيت جينز أزرق (M)',
+        total: 980,
+        paymentMethod: 'CARD',
+        priorDeliveredOrders: 2,
+        status: 'confirmed',
+      },
+      {
+        id: 'ORD-4824',
+        customer: 'يوسف علي',
+        phone: '01544332211',
+        city: 'الجيزة - فيصل',
+        address: 'شارع فيصل محطة الطوابق',
+        items: 'تيشيرت أوفر سايز × 3',
+        total: 1450,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'pending',
+      },
+      {
+        id: 'ORD-4825',
+        customer: 'محمد فتحي',
+        phone: '0223456789',
+        city: 'قنا',
+        address: 'قنا',
+        items: 'سويت شيرت رمادي (XL) × 2',
+        total: 2200,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'hold',
+      },
+      {
+        id: 'ORD-4826',
+        customer: 'ندى الشريف',
+        phone: '01055667788',
+        city: 'التجمع الخامس',
+        address: 'كمبوند ماونتن فيو، فيلا 42، بوابة 3',
+        items: 'طقم رياضي بيج (S)',
+        total: 1120,
+        paymentMethod: 'BNPL',
+        priorDeliveredOrders: 1,
+        status: 'confirmed',
+      },
+      {
+        id: 'ORD-4827',
+        customer: 'يوسف علي (طلب مكرر)',
+        phone: '01544332211',
+        city: 'الجيزة - الهرم',
+        address: 'آخر فيصل عند الكوبري',
+        items: 'تيشيرت أوفر سايز × 3',
+        total: 1450,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'pending',
+      },
+      {
+        id: 'ORD-4828',
+        customer: 'مريم عادل',
+        phone: '01022446688',
+        city: 'المعادي',
+        address: 'شارع 9، مبنى 21، الدور 2 شقة 6، أمام محطة المترو',
+        items: 'شنطة جلد بني + سكارف',
+        total: 890,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'pending',
+      },
+    ],
+    SA: [
+      {
+        id: 'SA-9104',
+        customer: 'فهد العتيبي',
+        phone: '0551234567',
+        city: 'الرياض - حي العليا',
+        address: 'طريق الملك فهد، مبنى 14، الدور 2، مكتب 6 مقابل برج الفيصلية',
+        items: 'عطر عود ملكي 100مل',
+        total: 290,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 2,
+        status: 'pending',
+      },
+      {
+        id: 'SA-9105',
+        customer: 'خالد الدوسري',
+        phone: '0509988776',
+        city: 'جازان',
+        address: 'جازان حي الشاطئ',
+        items: 'مجموعة بخور فاخرة × 3',
+        total: 740,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'pending',
+      },
+      {
+        id: 'SA-9106',
+        customer: 'نورة القحطاني',
+        phone: '0543219876',
+        city: 'جدة - حي الروضة',
+        address: 'شارع الأمير سلطان، فيلا 18، الرمز القصير JERA4120',
+        items: 'مسك أبيض + مبخرة إلكترونية',
+        total: 315,
+        paymentMethod: 'CARD',
+        priorDeliveredOrders: 4,
+        status: 'confirmed',
+      },
+      {
+        id: 'SA-9107',
+        customer: 'سعود الحربي',
+        phone: '0561122334',
+        city: 'الدمام',
+        address: 'حي الفيصلية شارع الملك سعود',
+        items: 'طقم عطور صيفية × 2',
+        total: 520,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'pending',
+      },
+      {
+        id: 'SA-9108',
+        customer: 'ريم الشهري',
+        phone: '0534455667',
+        city: 'الرياض - الملقا',
+        address: 'طريق أنس بن مالك، فيلا 72، بوابة 1',
+        items: 'بكج الهدايا الذهبي',
+        total: 460,
+        paymentMethod: 'BNPL',
+        priorDeliveredOrders: 1,
+        status: 'confirmed',
+      },
+    ],
+    AE: [
+      {
+        id: 'AE-3041',
+        customer: 'Rashid Al Mansoori',
+        phone: '0501234567',
+        city: 'Dubai - JBR',
+        address: 'Sadaf 4, Apt 1802, Near The Walk Plaza',
+        items: 'Minimalist Leather Tote',
+        total: 340,
+        paymentMethod: 'CARD',
+        priorDeliveredOrders: 2,
+        status: 'confirmed',
+      },
+      {
+        id: 'AE-3042',
+        customer: 'Tariq Hassan',
+        phone: '0559988776',
+        city: 'Fujairah',
+        address: 'Fujairah city center',
+        items: 'Gift Box Set × 2',
+        total: 690,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'pending',
+      },
+      {
+        id: 'AE-3043',
+        customer: 'Amna Saeed',
+        phone: '0524567890',
+        city: 'Abu Dhabi - Al Reem',
+        address: 'Sky Tower, Floor 22, Flat 2205',
+        items: 'Silk Scarf Collection',
+        total: 265,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 1,
+        status: 'pending',
+      },
+    ],
+    US: [
+      {
+        id: 'US-1021',
+        customer: 'Daniel Brooks',
+        phone: '14155550192',
+        city: 'Austin, TX',
+        address: '412 Congress Ave, Apt 8B, near 4th St',
+        items: 'Travel Organizer Kit',
+        total: 84,
+        paymentMethod: 'CARD',
+        priorDeliveredOrders: 2,
+        status: 'confirmed',
+      },
+      {
+        id: 'US-1022',
+        customer: 'Sam Rivera',
+        phone: '12125550148',
+        city: 'Rural Route',
+        address: 'Main street',
+        items: 'Bundle Pack × 3',
+        total: 189,
+        paymentMethod: 'COD',
+        priorDeliveredOrders: 0,
+        status: 'pending',
+      },
+    ],
+  };
+
+  const SAMPLE_BLACKLIST = {
+    EG: [
+      { phone: '201199887766', rawPhone: '01199887766', name: 'كريم طارق', refusals: 3, note: 'رفض الاستلام مرتين في سوهاج بدون رد على المندوب' },
+      { phone: '201099001122', rawPhone: '01099001122', name: 'غير معروف', refusals: 4, note: 'أرقام وهمية وطلبات متكررة' },
+    ],
+    SA: [
+      { phone: '966509988776', rawPhone: '0509988776', name: 'خالد الدوسري', refusals: 2, note: 'عدم الرد على المندوب مرتين' },
+    ],
+    AE: [
+      { phone: '971559988776', rawPhone: '0559988776', name: 'Tariq Hassan', refusals: 2, note: 'Two refused COD parcels' },
+    ],
+    US: [],
+  };
+
+  const I18N = {
+    ar: {
+      brandName: 'صافي كود',
+      brandTag: 'حماية أرباح الدفع عند الاستلام',
+      navProfit: 'حاسبة صافي الربح',
+      navQueue: 'طابور التأكيد',
+      navBlacklist: 'الحظر والقواعد',
+      navTemplates: 'قوالب واتساب',
+      navPricing: 'الخطط والإطلاق',
+      exportReport: 'تقرير PDF',
+      sampleBadge: 'بيانات تجريبية قابلة للتعديل',
+      heroEyebrow: 'مصر · السعودية · الإمارات · Shopify / Salla / Zid',
+      heroTitle: 'اعرف صافي ربحك الحقيقي وأوقف نزيف مرتجعات COD',
+      heroSubtitle:
+        'تحسب منصات الإعلانات المبيعات شاملة الضريبة وقبل خصم مرتجعات الدفع عند الاستلام وعمولات تابي وتمارا وPaymob. صافي كود يكشف لك الربح الحقيقي، يفحص مخاطر الطلبات، ويجهز رسائل تأكيد واتساب بنقرة واحدة — بدون ربط معقد.',
+      kpiNetProfit: 'صافي الربح الشهري الحقيقي',
+      kpiRtoDrain: 'نزيف المرتجعات الشهري (RTO)',
+      kpiBeRoas: 'نقطة التعادل الحقيقية (ROAS)',
+      kpiNaiveRoas: 'مقارنة بـ ROAS الوهمي',
+      kpiPerOrder: 'للأوردر المسلّم',
+      kpiAnnualDrain: 'سنوياً',
+      inputsTitle: 'بيانات المتجر واقتصاديات الطلب',
+      saveProfile: 'حفظ كملف',
+      storeNameLabel: 'اسم المتجر',
+      sectionPricing: 'السعر والضريبة والتكلفة',
+      monthlyOrders: 'الطلبات الشهرية',
+      aov: 'متوسط قيمة الطلب (AOV)',
+      vatPct: 'ضريبة القيمة المضافة (%)',
+      vatInclusive: 'الأسعار شاملة الضريبة',
+      cogs: 'تكلفة البضاعة (COGS)',
+      packaging: 'التغليف والتجهيز',
+      sectionLogistics: 'الشحن ونسبة المرتجعات (RTO)',
+      shipOutbound: 'شحن الذهاب للطلب',
+      shipReturn: 'رسوم المرتجع للطلب المرفوض',
+      restockLoss: 'هالك/تشغيل لكل مرتجع',
+      codRtoPct: 'نسبة مرتجع COD (%)',
+      prepaidReturnPct: 'نسبة مرتجع المدفوع مسبقاً (%)',
+      sectionPayments: 'توزيع الدفع والعمولات',
+      codSharePct: 'نسبة COD (%)',
+      cardSharePct: 'نسبة البطاقات (%)',
+      bnplSharePct: 'نسبة المحافظ / BNPL (%)',
+      codFeeFixed: 'رسوم تحصيل COD ثابتة',
+      cardFeePct: 'عمولة البطاقات (%)',
+      cardFeeFixed: 'ثابت البطاقة',
+      bnplFeePct: 'عمولة BNPL/محفظة (%)',
+      bnplFeeFixed: 'ثابت BNPL',
+      sectionAds: 'الإعلانات والمصاريف الثابتة',
+      adSpendPerOrder: 'تكلفة الإعلان للطلب المسجّل (CPA)',
+      monthlyOverhead: 'مصاريف ثابتة شهرية (فريق/أدوات)',
+      waterfallTitle: 'أين تذهب كل مبيعة؟ (التفصيل الشهري)',
+      grossPlaced: 'إجمالي الطلبات المسجّلة',
+      vatDeduction: 'ضريبة القيمة المضافة (VAT)',
+      cogsPackaging: 'البضاعة والتغليف (المسلّم)',
+      shipPayment: 'الشحن وعمولات الدفع',
+      rtoLossDirect: 'خسارة شحن المرتجعات (RTO)',
+      adSpendLine: 'مصروف الإعلانات (منه ضائع على RTO)',
+      overheadLine: 'مصاريف ثابتة',
+      finalNetLine: 'صافي الربح النهائي',
+      simTitle: 'محاكي إنقاذ الأرباح (What-If)',
+      simSub: 'شاهد كم ستربح شهرياً عند خفض المرتجعات بتأكيد واتساب وتحويل جزء من COD لدفع مسبق.',
+      simTargetRto: 'نسبة مرتجع COD المستهدفة',
+      simShiftPrepaid: 'تحويل جزء من COD لدفع مسبق',
+      simMonthlySaved: 'زيادة الربح الشهري',
+      simAnnualSaved: 'الزيادة السنوية',
+      simOrdersSaved: 'طلبات تم إنقاذها / شهر',
+      simPayback: 'تغطية اشتراك $29/شهرياً',
+      simPaybackUnit: 'طلب منقذ فقط',
+      profilesTitle: 'الملفات المحفوظة للمتاجر',
+      noProfiles: 'احفظ إعدادات أي متجر للمقارنة السريعة لاحقاً.',
+      queueTitle: 'طابور فحص المخاطر وتأكيد واتساب',
+      queueSub: 'كل طلب يُقيّم تلقائياً (\u20660–100\u2069) قبل الشحن لحماية ميزانيتك من الشحن المزدوج.',
+      addOrder: '+ إضافة طلب',
+      importCsv: 'استيراد CSV',
+      exportConfirmed: 'تصدير المؤكد للشحن (CSV)',
+      clearSample: 'تفريغ القائمة',
+      filterAll: 'الكل',
+      filterHigh: 'خطورة عالية',
+      filterMedium: 'متوسطة',
+      filterLow: 'منخفضة',
+      filterPending: 'قيد التأكيد',
+      filterConfirmed: 'مؤكد',
+      filterHold: 'عربون / تعليق',
+      statQueueTotal: 'إجمالي الطلبات',
+      statQueueHigh: 'مخاطر عالية قبل الشحن',
+      statQueueConfirmed: 'جاهز للشحن (مؤكد)',
+      statQueueRiskValue: 'شحن مهدد بالخسارة',
+      colOrder: 'الطلب',
+      colCustomer: 'العميل والهاتف',
+      colAddress: 'المدينة والعنوان',
+      colTotal: 'المبلغ والدفع',
+      colRisk: 'درجة المخاطر والأسباب',
+      colStatus: 'الحالة',
+      colActions: 'إجراء سريع',
+      waConfirm: 'تأكيد واتساب',
+      waDeposit: 'طلب عربون',
+      waDelivery: 'تذكير توصيل',
+      blockNumber: 'حظر',
+      deleteOrder: 'حذف',
+      blacklistTitle: 'قائمة الحظر وقواعد التقييم',
+      blacklistSub: 'أوقف العملاء ذوي المرتجعات المتكررة تلقائياً وخصص أوزان المخاطر لمتجرك.',
+      addBlacklistTitle: 'إضافة رقم إلى قائمة الحظر',
+      phoneLabel: 'رقم الهاتف',
+      nameOptional: 'الاسم (اختياري)',
+      refusalsLabel: 'عدد مرات الرفض',
+      noteLabel: 'ملاحظة',
+      addBlacklistBtn: 'إضافة للقائمة',
+      checkPhoneTitle: 'فحص سريع لرقم عميل',
+      checkPhoneBtn: 'فحص الآن',
+      checkPhoneClean: 'الرقم سليم وغير مدرج في قائمة الحظر.',
+      checkPhoneBlocked: 'تحذير: هذا الرقم مدرج في قائمة الحظر!',
+      rulesTitle: 'أوزان نقاط المخاطر (Risk Weights)',
+      resetRules: 'استعادة الافتراضي',
+      templatesTitle: 'قوالب رسائل واتساب جاهزة للتحويل',
+      templatesSub: 'خصص رسائلك بأربع لهجات (مصري، خليجي، فصحى، إنجليزي) مع معاينة حية ونسخ فوري.',
+      tplConfirm: 'تأكيد الطلب',
+      tplFollowup: 'متابعة عدم الرد',
+      tplDeposit: 'طلب عربون',
+      tplDelivery: 'يوم التوصيل',
+      copyTemplate: 'نسخ القالب',
+      resetTemplate: 'استعادة الافتراضي',
+      pricingTitle: 'تسعير ثابت واضح — بدون رسوم خفية لكل رسالة',
+      pricingSub: 'على عكس الأدوات التي تحاسبك على كل عميل أو كل رسالة، صافي كود يركز على حماية هامش الربح بسعر شهري ثابت.',
+      billMonthly: 'شهري',
+      billAnnual: 'سنوي (وفر 20%)',
+      roiBoxTitle: 'حاسبة العائد الشخصي لمتجرك',
+      planFree: 'مجاني — تجربة',
+      planGrowth: 'Growth — للمتاجر النشطة',
+      planScale: 'Scale — للبراندات والوكالات',
+      mostPopular: 'الأكثر اختياراً',
+      ctaStartFree: 'ابدأ مجاناً (مفعّل الآن)',
+      ctaRequestAccess: 'تجهيز ربط Shopify / Salla',
+      gtmTitle: 'ملفات خطة السوق والإطلاق (مرفقة في المشروع)',
+      reason_prepaid: 'مدفوع مسبقاً — مخاطرة منخفضة جداً',
+      reason_blacklist: 'مدرج في قائمة الحظر (رفض سابق)',
+      reason_invalid_phone: 'رقم موبايل غير صحيح أو أرضي',
+      reason_short_address: 'عنوان ناقص أو قصير جداً',
+      reason_no_landmark: 'بدون علامة مميزة/دور/شقة',
+      reason_high_value: 'قيمة COD مرتفعة جداً (≥2× المتوسط)',
+      reason_duplicate_phone: 'رقم مكرر في الطابور',
+      reason_remote_zone: 'محافظة/منطقة نائية عالية المرتجعات',
+      reason_first_time: 'عميل لأول مرة بنظام COD',
+      reason_repeat_buyer: 'عميل موثوق (طلبات مستلمة سابقاً)',
+      status_pending: 'قيد التأكيد',
+      status_confirmed: 'مؤكد للشحن',
+      status_hold: 'معلّق / عربون',
+      status_cancelled: 'ملغى',
+      toastSaved: 'تم الحفظ بنجاح',
+      toastCopied: 'تم النسخ إلى الحافظة',
+      toastBlocked: 'تمت إضافة الرقم إلى قائمة الحظر',
+      toastExported: 'تم تصدير ملف CSV بنجاح',
+      toastImported: 'تم استيراد الطلبات بنجاح',
+      emptyQueue: 'لا توجد طلبات مطابقة للفلتر الحالي.',
+      disclaimerFooter:
+        'ملاحظة شفافة: بيانات السوق الأولية (الضرائب وعمولات البوابات والشحن) مستندة إلى مؤشرات 2026 المنشورة وقابلة للتعديل حسب عقود متجرك. الربط المباشر مع Shopify / Salla / Zid وWhatsApp Cloud API وبوابات الدفع يتطلب تفعيل خادم خلفي وحسابات التاجر.',
+      modalAddOrderTitle: 'إضافة طلب جديد للفحص',
+      modalCsvTitle: 'استيراد طلبات من CSV',
+      modalCsvHint: 'الأعمدة المدعومة: id, customer, phone, city, address, items, total, paymentMethod (COD/CARD/BNPL), priorDeliveredOrders',
+      cancel: 'إلغاء',
+      save: 'حفظ',
+      importNow: 'استيراد الآن',
+      totalDue: 'الإجمالي',
+      riskLow: 'منخفض',
+      riskMedium: 'متوسط',
+      riskHigh: 'عالي',
+    },
+    en: {
+      brandName: 'SafiCOD',
+      brandTag: 'COD Profit & RTO Recovery OS',
+      navProfit: 'Profit Calculator',
+      navQueue: 'Order Queue',
+      navBlacklist: 'Blacklist & Rules',
+      navTemplates: 'WhatsApp Templates',
+      navPricing: 'Pricing & Launch',
+      exportReport: 'Print / PDF',
+      sampleBadge: 'Editable sample data',
+      heroEyebrow: 'Egypt · Saudi Arabia · UAE · Shopify / Salla / Zid',
+      heroTitle: 'See your true net profit and stop COD return leaks',
+      heroSubtitle:
+        'Ad managers report tax-inclusive revenue before COD returns, double shipping, and BNPL/gateway fees. SafiCOD exposes real net margin, scores every COD order before dispatch, and generates one-click WhatsApp confirmations — zero API setup required.',
+      kpiNetProfit: 'True Monthly Net Profit',
+      kpiRtoDrain: 'Monthly RTO Profit Drain',
+      kpiBeRoas: 'True Break-Even ROAS',
+      kpiNaiveRoas: 'vs. naive platform ROAS',
+      kpiPerOrder: 'per delivered order',
+      kpiAnnualDrain: 'per year',
+      inputsTitle: 'Store Economics & Inputs',
+      saveProfile: 'Save Profile',
+      storeNameLabel: 'Store Name',
+      sectionPricing: 'Pricing, VAT & Product Cost',
+      monthlyOrders: 'Monthly Orders',
+      aov: 'Average Order Value (AOV)',
+      vatPct: 'VAT Rate (%)',
+      vatInclusive: 'Prices include VAT',
+      cogs: 'Product Cost (COGS)',
+      packaging: 'Packaging & Fulfillment',
+      sectionLogistics: 'Shipping & RTO Rates',
+      shipOutbound: 'Outbound Shipping / Parcel',
+      shipReturn: 'Return Shipping Fee / RTO',
+      restockLoss: 'Handling / Damage per RTO',
+      codRtoPct: 'COD Return Rate / RTO (%)',
+      prepaidReturnPct: 'Prepaid Return Rate (%)',
+      sectionPayments: 'Payment Mix & Fees',
+      codSharePct: 'COD Share (%)',
+      cardSharePct: 'Card / Debit Share (%)',
+      bnplSharePct: 'BNPL / Wallet Share (%)',
+      codFeeFixed: 'COD Collection Fee (Fixed)',
+      cardFeePct: 'Card Fee (%)',
+      cardFeeFixed: 'Card Fixed Fee',
+      bnplFeePct: 'BNPL / Wallet Fee (%)',
+      bnplFeeFixed: 'BNPL Fixed Fee',
+      sectionAds: 'Ads & Fixed Overhead',
+      adSpendPerOrder: 'Ad Cost per Placed Order (CPA)',
+      monthlyOverhead: 'Fixed Monthly Overhead',
+      waterfallTitle: 'Where Every Sale Goes (Monthly P&L)',
+      grossPlaced: 'Gross Placed Checkout Value',
+      vatDeduction: 'VAT Payable (Delivered)',
+      cogsPackaging: 'COGS & Packaging (Delivered)',
+      shipPayment: 'Outbound Shipping & Fees',
+      rtoLossDirect: 'RTO Logistics & Packaging Loss',
+      adSpendLine: 'Ad Spend (incl. wasted on RTO)',
+      overheadLine: 'Fixed Overhead',
+      finalNetLine: 'True Net Profit',
+      simTitle: 'Profit Recovery Simulator (What-If)',
+      simSub: 'Model monthly & annual profit gained by cutting COD RTO via WhatsApp confirmation and shifting orders to prepaid.',
+      simTargetRto: 'Target COD RTO Rate',
+      simShiftPrepaid: 'Shift COD Orders to Prepaid',
+      simMonthlySaved: 'Extra Monthly Profit',
+      simAnnualSaved: 'Extra Annual Profit',
+      simOrdersSaved: 'Orders Saved / Month',
+      simPayback: '$29/mo Plan Payback',
+      simPaybackUnit: 'saved order(s)',
+      profilesTitle: 'Saved Store Profiles',
+      noProfiles: 'Save any store configuration to compare scenarios later.',
+      queueTitle: 'COD Risk Scoring & Confirmation Queue',
+      queueSub: 'Every order is scored 0–100 before dispatch so you stop paying double shipping on fake or weak orders.',
+      addOrder: '+ Add Order',
+      importCsv: 'Import CSV',
+      exportConfirmed: 'Export Confirmed (CSV)',
+      clearSample: 'Clear Queue',
+      filterAll: 'All',
+      filterHigh: 'High Risk',
+      filterMedium: 'Medium',
+      filterLow: 'Low',
+      filterPending: 'Pending',
+      filterConfirmed: 'Confirmed',
+      filterHold: 'Hold / Deposit',
+      statQueueTotal: 'Total Orders',
+      statQueueHigh: 'High Risk (Pre-Ship)',
+      statQueueConfirmed: 'Ready to Ship',
+      statQueueRiskValue: 'Shipping at Risk',
+      colOrder: 'Order',
+      colCustomer: 'Customer & Phone',
+      colAddress: 'City & Address',
+      colTotal: 'Total & Method',
+      colRisk: 'Risk Score & Reasons',
+      colStatus: 'Status',
+      colActions: 'Quick Action',
+      waConfirm: 'WhatsApp Confirm',
+      waDeposit: 'Ask Deposit',
+      waDelivery: 'Delivery Ping',
+      blockNumber: 'Block',
+      deleteOrder: 'Delete',
+      blacklistTitle: 'Repeat-Refuser Blacklist & Scoring Rules',
+      blacklistSub: 'Flag serial refusers automatically and customize risk weights for your store.',
+      addBlacklistTitle: 'Add Phone to Blacklist',
+      phoneLabel: 'Phone Number',
+      nameOptional: 'Name (optional)',
+      refusalsLabel: 'Refusal Count',
+      noteLabel: 'Note',
+      addBlacklistBtn: 'Add to Blacklist',
+      checkPhoneTitle: 'Instant Phone Lookup',
+      checkPhoneBtn: 'Check Now',
+      checkPhoneClean: 'Clean — phone is not on your blacklist.',
+      checkPhoneBlocked: 'Warning: this number is on your blacklist!',
+      rulesTitle: 'Risk Score Weights',
+      resetRules: 'Reset Defaults',
+      templatesTitle: 'High-Converting WhatsApp Templates',
+      templatesSub: 'Customize messages in 4 dialects (Egyptian, Gulf, MSA, English) with live preview and one-click copy.',
+      tplConfirm: 'Order Confirm',
+      tplFollowup: 'No-Reply Follow-Up',
+      tplDeposit: 'Deposit Request',
+      tplDelivery: 'Delivery Day',
+      copyTemplate: 'Copy Template',
+      resetTemplate: 'Reset Default',
+      pricingTitle: 'Simple Flat-Rate Pricing — Zero Per-Message Tax',
+      pricingSub: 'Built for MENA & COD merchants who lose thousands monthly to unconfirmed returns. One predictable monthly rate.',
+      billMonthly: 'Monthly',
+      billAnnual: 'Annual (Save 20%)',
+      roiBoxTitle: 'Your Store ROI Estimate',
+      planFree: 'Free Starter',
+      planGrowth: 'Growth — Active Stores',
+      planScale: 'Scale — Brands & Agencies',
+      mostPopular: 'Most Popular',
+      ctaStartFree: 'Use Free Now (Active)',
+      ctaRequestAccess: 'Connect Shopify / Salla Guide',
+      gtmTitle: 'Go-To-Market & Research Bundle (In Repo)',
+      reason_prepaid: 'Prepaid order — minimal RTO risk',
+      reason_blacklist: 'Matched repeat-refuser blacklist',
+      reason_invalid_phone: 'Invalid or landline phone number',
+      reason_short_address: 'Short or incomplete address',
+      reason_no_landmark: 'Missing building/floor/landmark',
+      reason_high_value: 'High COD value (≥2× store AOV)',
+      reason_duplicate_phone: 'Duplicate phone in queue',
+      reason_remote_zone: 'High-RTO remote region',
+      reason_first_time: 'First-time COD buyer',
+      reason_repeat_buyer: 'Repeat delivered customer',
+      status_pending: 'Pending',
+      status_confirmed: 'Confirmed',
+      status_hold: 'Hold / Deposit',
+      status_cancelled: 'Cancelled',
+      toastSaved: 'Saved successfully',
+      toastCopied: 'Copied to clipboard',
+      toastBlocked: 'Added phone to blacklist',
+      toastExported: 'CSV exported',
+      toastImported: 'Orders imported',
+      emptyQueue: 'No orders match the current filter.',
+      disclaimerFooter:
+        'Transparent note: Default tax, gateway, and courier rates reflect published 2026 benchmarks and are fully editable to match your contracts. Automated Shopify/Salla/Zid syncing, WhatsApp Cloud API webhooks, and live billing require connecting your backend and merchant accounts.',
+      modalAddOrderTitle: 'Add Order to Risk Queue',
+      modalCsvTitle: 'Import Orders from CSV',
+      modalCsvHint: 'Supported columns: id, customer, phone, city, address, items, total, paymentMethod (COD/CARD/BNPL), priorDeliveredOrders',
+      cancel: 'Cancel',
+      save: 'Save',
+      importNow: 'Import Orders',
+      totalDue: 'Total',
+      riskLow: 'Low',
+      riskMedium: 'Medium',
+      riskHigh: 'High',
+    },
+  };
+
+  return {
+    MARKET_PRESETS,
+    DEFAULT_TEMPLATES,
+    SAMPLE_ORDERS,
+    SAMPLE_BLACKLIST,
+    I18N,
+  };
+})();
+
+</script>
+<script>
+/**
+ * SafiCOD Interactive UI Controller
+ * Zero external runtime dependencies. Safe DOM rendering (no untrusted innerHTML).
+ */
+(function () {
+  'use strict';
+
+  const Engine = window.SafiEngine;
+  const Data = window.SafiData;
+  const STORAGE_KEY = 'saficod_state_v1';
+
+  const DEFAULT_WEIGHTS = {
+    blacklist: 65,
+    invalidPhone: 35,
+    shortAddress: 22,
+    noLandmark: 10,
+    highValue: 18,
+    duplicatePhone: 20,
+    remoteZone: 14,
+    firstTimeCod: 10,
+  };
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function createInitialState() {
+    const preset = Data.MARKET_PRESETS.EG;
+    return {
+      lang: 'ar',
+      market: 'EG',
+      activeTab: 'profit',
+      billingCycle: 'monthly',
+      inputs: extractInputsFromPreset(preset),
+      storeName: preset.sampleStoreName,
+      simTargetRto: 15,
+      simShiftPrepaid: 15,
+      profiles: [],
+      orders: clone(Data.SAMPLE_ORDERS.EG),
+      blacklist: clone(Data.SAMPLE_BLACKLIST.EG),
+      weights: clone(DEFAULT_WEIGHTS),
+      queueFilter: 'all',
+      queueDialect: preset.defaultDialect,
+      tplDialect: preset.defaultDialect,
+      tplType: 'confirm',
+      templates: clone(Data.DEFAULT_TEMPLATES),
+    };
+  }
+
+  function extractInputsFromPreset(p) {
+    return {
+      monthlyOrders: p.monthlyOrders,
+      aov: p.aov,
+      vatPct: p.vatPct,
+      vatInclusive: p.vatInclusive,
+      cogs: p.cogs,
+      packaging: p.packaging,
+      shipOutbound: p.shipOutbound,
+      shipReturn: p.shipReturn,
+      restockLoss: p.restockLoss,
+      codSharePct: p.codSharePct,
+      cardSharePct: p.cardSharePct,
+      bnplSharePct: p.bnplSharePct,
+      codFeeFixed: p.codFeeFixed,
+      codFeePct: p.codFeePct,
+      cardFeePct: p.cardFeePct,
+      cardFeeFixed: p.cardFeeFixed,
+      bnplFeePct: p.bnplFeePct,
+      bnplFeeFixed: p.bnplFeeFixed,
+      codRtoPct: p.codRtoPct,
+      prepaidReturnPct: p.prepaidReturnPct,
+      adSpendPerOrder: p.adSpendPerOrder,
+      monthlyOverhead: p.monthlyOverhead,
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createInitialState();
+      const parsed = JSON.parse(raw);
+      const base = createInitialState();
+      return {
+        ...base,
+        ...parsed,
+        inputs: { ...base.inputs, ...(parsed.inputs || {}) },
+        weights: { ...DEFAULT_WEIGHTS, ...(parsed.weights || {}) },
+        templates: { ...clone(Data.DEFAULT_TEMPLATES), ...(parsed.templates || {}) },
+        profiles: Array.isArray(parsed.profiles) ? parsed.profiles : [],
+        orders: Array.isArray(parsed.orders) ? parsed.orders : base.orders,
+        blacklist: Array.isArray(parsed.blacklist) ? parsed.blacklist : base.blacklist,
+      };
+    } catch (_) {
+      return createInitialState();
+    }
+  }
+
+  const state = loadState();
+  let toastTimer = null;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {
+      // Storage quota full or unavailable — ignore silently
+    }
+  }
+
+  function t(key) {
+    const dict = Data.I18N[state.lang] || Data.I18N.ar;
+    return dict[key] !== undefined ? dict[key] : key;
+  }
+
+  function preset() {
+    return Data.MARKET_PRESETS[state.market] || Data.MARKET_PRESETS.EG;
+  }
+
+  function lri(str) {
+    return '\u2066' + str + '\u2069';
+  }
+
+  function fmtMoney(val, showSign) {
+    const p = preset();
+    const rounded = Math.round(val);
+    const absStr = Math.abs(rounded).toLocaleString('en-US');
+    const unit = p.currencyLabel[state.lang];
+    const sign = rounded < 0 ? '-' : showSign && rounded > 0 ? '+' : '';
+    return state.lang === 'ar'
+      ? `${lri(sign + absStr)} ${unit}`
+      : p.currency === 'USD'
+        ? `${sign}$${absStr}`
+        : `${sign}${absStr} ${p.currency}`;
+  }
+
+  const PHONE_PLACEHOLDERS = {
+    EG: '01012345678',
+    SA: '0551234567',
+    AE: '0501234567',
+    US: '+14155550192',
+  };
+
+  function fmtUsd(val) {
+    return '$' + Math.round(val).toLocaleString('en-US');
+  }
+
+  function fmtRoas(val) {
+    if (!Number.isFinite(val) || val > 99) return '∞';
+    return val.toFixed(2) + 'x';
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+
+  function el(tag, props, children) {
+    const node = document.createElement(tag);
+    if (props) {
+      for (const [k, v] of Object.entries(props)) {
+        if (k === 'className') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k === 'style' && typeof v === 'string') node.style.cssText = v;
+        else if (k.startsWith('on') && typeof v === 'function') {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else if (v !== undefined && v !== null) {
+          node.setAttribute(k, String(v));
+        }
+      }
+    }
+    if (Array.isArray(children)) {
+      for (const child of children) {
+        if (child) node.appendChild(child);
+      }
+    }
+    return node;
+  }
+
+  // ---------------- Language & Market ----------------
+  function applyI18n() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langToggle').textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      if (key) node.textContent = t(key);
+    });
+
+    const p = preset();
+    document.getElementById('benchmarkNote').textContent = p.benchmarkNote[state.lang];
+    document.getElementById('lblCardPct').textContent = p.gatewayLabels.card[state.lang] + ' (%)';
+    document.getElementById('lblBnplPct').textContent = p.gatewayLabels.bnpl[state.lang] + ' (%)';
+
+    const ph = PHONE_PLACEHOLDERS[state.market] || PHONE_PLACEHOLDERS.EG;
+    ['checkPhoneInput', 'blPhone', 'newOrdPhone'].forEach((id) => {
+      const n = document.getElementById(id);
+      if (n) n.placeholder = ph;
+    });
+
+    document.querySelectorAll('.market-btn[data-market]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-market') === state.market);
+    });
+
+    document.getElementById('chartTitleText').textContent =
+      state.lang === 'ar'
+        ? 'حساسية صافي الربح تجاه نسبة مرتجعات COD'
+        : 'Net profit sensitivity to COD RTO rate';
+  }
+
+  function switchMarket(newMarket) {
+    if (!Data.MARKET_PRESETS[newMarket]) return;
+    const p = Data.MARKET_PRESETS[newMarket];
+    state.market = newMarket;
+    state.inputs = extractInputsFromPreset(p);
+    state.storeName = p.sampleStoreName;
+    state.orders = clone(Data.SAMPLE_ORDERS[newMarket] || []);
+    state.blacklist = clone(Data.SAMPLE_BLACKLIST[newMarket] || []);
+    state.queueDialect = p.defaultDialect;
+    state.tplDialect = p.defaultDialect;
+    state.simTargetRto = Math.max(5, Math.round(p.codRtoPct * 0.55));
+    syncInputsToDom();
+    saveState();
+    renderAll();
+    showToast(p.name[state.lang]);
+  }
+
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+    });
+    document.querySelectorAll('.panel').forEach((p) => {
+      p.classList.toggle('active', p.id === 'panel-' + tabId);
+    });
+    saveState();
+  }
+
+  // ---------------- Calculator Bindings ----------------
+  const INPUT_MAP = [
+    ['inpOrders', 'monthlyOrders', 'num'],
+    ['inpAov', 'aov', 'num'],
+    ['inpCogs', 'cogs', 'num'],
+    ['inpPackaging', 'packaging', 'num'],
+    ['inpVat', 'vatPct', 'num'],
+    ['inpVatInclusive', 'vatInclusive', 'bool'],
+    ['inpShipOut', 'shipOutbound', 'num'],
+    ['inpShipRet', 'shipReturn', 'num'],
+    ['inpRestock', 'restockLoss', 'num'],
+    ['inpCodRto', 'codRtoPct', 'num'],
+    ['inpPrepaidRet', 'prepaidReturnPct', 'num'],
+    ['inpCodShare', 'codSharePct', 'num'],
+    ['inpCardShare', 'cardSharePct', 'num'],
+    ['inpBnplShare', 'bnplSharePct', 'num'],
+    ['inpCodFee', 'codFeeFixed', 'num'],
+    ['inpCardPct', 'cardFeePct', 'num'],
+    ['inpCardFixed', 'cardFeeFixed', 'num'],
+    ['inpBnplPct', 'bnplFeePct', 'num'],
+    ['inpBnplFixed', 'bnplFeeFixed', 'num'],
+    ['inpAdCpa', 'adSpendPerOrder', 'num'],
+    ['inpOverhead', 'monthlyOverhead', 'num'],
+  ];
+
+  function syncInputsToDom() {
+    document.getElementById('inpStoreName').value = state.storeName;
+    for (const [id, key, type] of INPUT_MAP) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (type === 'bool') node.checked = Boolean(state.inputs[key]);
+      else node.value = state.inputs[key];
+    }
+    document.getElementById('simRangeRto').value = state.simTargetRto;
+    document.getElementById('simRangeShift').value = state.simShiftPrepaid;
+    document.getElementById('queueDialectSelect').value = state.queueDialect;
+    document.getElementById('tplDialectSelect').value = state.tplDialect;
+  }
+
+  function renderProfit() {
+    const res = Engine.calculateUnitEconomics(state.inputs);
+
+    // KPI Cards
+    const netCard = document.getElementById('kpiNetCard');
+    netCard.classList.toggle('highlight-profit', res.isProfitable);
+    netCard.classList.toggle('highlight-loss', !res.isProfitable);
+    document.getElementById('kpiNetProfitVal').textContent = fmtMoney(res.monthlyNetProfit, true);
+    document.getElementById('kpiNetProfitMeta').textContent =
+      `${fmtMoney(res.netProfitPerDeliveredOrder, true)} ${t('kpiPerOrder')} · ${lri(res.netMarginOnExVatPct.toFixed(1) + '%')}`;
+
+    document.getElementById('kpiRtoDrainVal').textContent = fmtMoney(-res.monthlyTotalRtoDrain, false);
+    document.getElementById('kpiRtoDrainMeta').textContent =
+      `${lri(Math.round(res.totalReturnedOrders))} ${state.lang === 'ar' ? 'مرتجع/شهر' : 'RTO/mo'} · ${fmtMoney(res.annualRtoDrain)} ${t('kpiAnnualDrain')}`;
+
+    document.getElementById('kpiBeRoasVal').textContent = fmtRoas(res.breakEvenRoasPlaced);
+    document.getElementById('kpiBeRoasMeta').textContent =
+      state.lang === 'ar'
+        ? `أقصى تكلفة إعلان (${lri('CPA')}): ${fmtMoney(Math.max(0, res.breakEvenCpaPerPlaced))}`
+        : `Max CPA: ${fmtMoney(Math.max(0, res.breakEvenCpaPerPlaced))}`;
+
+    document.getElementById('kpiNaiveRoasVal').textContent = fmtRoas(res.naiveBreakEvenRoas);
+    const gap =
+      Number.isFinite(res.breakEvenRoasPlaced) && Number.isFinite(res.naiveBreakEvenRoas)
+        ? res.breakEvenRoasPlaced - res.naiveBreakEvenRoas
+        : 0;
+    document.getElementById('kpiNaiveRoasMeta').textContent =
+      state.lang === 'ar'
+        ? `فجوة الأمان المخفية: ${lri('+' + gap.toFixed(2) + 'x')}`
+        : `Hidden safety gap: +${gap.toFixed(2)}x`;
+
+    document.getElementById('deliverySummaryLine').textContent =
+      state.lang === 'ar'
+        ? `${Math.round(res.deliveredOrders).toLocaleString('en-US')} طلب مسلّم (${res.deliveryRatePct.toFixed(1)}%) من أصل ${res.orders.toLocaleString('en-US')} · تكلفة المرتجع الواحد: ${fmtMoney(res.rtoCostPerFailedParcel)}`
+        : `${Math.round(res.deliveredOrders).toLocaleString('en-US')} delivered (${res.deliveryRatePct.toFixed(1)}%) of ${res.orders.toLocaleString('en-US')} placed · Cost per failed RTO parcel: ${fmtMoney(res.rtoCostPerFailedParcel)}`;
+
+    // Waterfall Rows
+    const baseGross = Math.max(1, res.monthlyGrossPlaced);
+    const rows = [
+      {
+        label: t('grossPlaced'),
+        sub: `${res.orders.toLocaleString('en-US')} × ${fmtMoney(res.grossCheckoutPerOrder)}`,
+        val: res.monthlyGrossPlaced,
+        bar: 'gross',
+        isNeg: false,
+      },
+      {
+        label: t('vatDeduction'),
+        sub: state.inputs.vatPct + '%',
+        val: -res.monthlyVatPayable,
+        bar: 'vat',
+        isNeg: true,
+      },
+      {
+        label: t('cogsPackaging'),
+        sub: `${Math.round(res.deliveredOrders)} × ${fmtMoney(Number(state.inputs.cogs) + Number(state.inputs.packaging))}`,
+        val: -(res.monthlyCogs + res.monthlyPackagingDelivered),
+        bar: 'cogs',
+        isNeg: true,
+      },
+      {
+        label: t('shipPayment'),
+        sub: `${state.lang === 'ar' ? 'شحن المسلّم + عمولات الدفع' : 'Delivered shipping + fees'}`,
+        val: -(res.monthlyShipDelivered + res.monthlyPaymentFees),
+        bar: 'ship',
+        isNeg: true,
+      },
+      {
+        label: t('rtoLossDirect'),
+        sub: `${Math.round(res.totalReturnedOrders)} × ${fmtMoney(res.rtoCostPerFailedParcel)}`,
+        val: -res.monthlyRtoLogisticsLoss,
+        bar: 'rto',
+        isNeg: true,
+      },
+      {
+        label: t('adSpendLine'),
+        sub: `${state.lang === 'ar' ? 'منه ضائع على مرتجعات:' : 'Wasted on RTO:'} ${fmtMoney(res.monthlyAdSpendOnRto)}`,
+        val: -res.monthlyAdSpend,
+        bar: 'ads',
+        isNeg: true,
+      },
+      {
+        label: t('overheadLine'),
+        sub: '',
+        val: -res.monthlyOverhead,
+        bar: 'overhead',
+        isNeg: true,
+      },
+      {
+        label: t('finalNetLine'),
+        sub: `${res.netMarginOnExVatPct.toFixed(1)}% ${state.lang === 'ar' ? 'هامش صافي' : 'net margin'}`,
+        val: res.monthlyNetProfit,
+        bar: res.isProfitable ? 'net-pos' : 'net-neg',
+        final: true,
+      },
+    ];
+
+    const wfList = document.getElementById('waterfallList');
+    wfList.textContent = '';
+    for (const r of rows) {
+      const pct = Math.min(100, Math.max(2, (Math.abs(r.val) / baseGross) * 100));
+      const rowNode = el('div', { className: 'wf-row' + (r.final ? ' wf-final' : '') }, [
+        el('div', { className: 'wf-label' }, [
+          el('span', { text: r.label }),
+          r.sub ? el('span', { className: 'wf-sub', text: r.sub }) : null,
+        ]),
+        el('div', { className: 'wf-track' }, [
+          el('div', { className: 'wf-bar ' + r.bar, style: `width:${pct.toFixed(1)}%` }),
+        ]),
+        el('div', {
+          className:
+            'waterfall-val ' + (r.final ? (r.val >= 0 ? 'pos' : 'neg') : r.isNeg ? 'neg' : ''),
+          text: fmtMoney(r.val, Boolean(r.final)),
+        }),
+      ]);
+      wfList.appendChild(rowNode);
+    }
+
+    // Recovery Simulator
+    const sim = Engine.simulateRecovery(
+      state.inputs,
+      state.simTargetRto,
+      state.simShiftPrepaid
+    );
+    document.getElementById('simRtoVal').textContent = state.simTargetRto + '%';
+    document.getElementById('simShiftVal').textContent = '+' + state.simShiftPrepaid + '%';
+    document.getElementById('simMonthlyVal').textContent = fmtMoney(sim.monthlyProfitDelta, true);
+    document.getElementById('simAnnualVal').textContent = fmtMoney(sim.annualProfitDelta, true);
+    document.getElementById('simOrdersVal').textContent = Math.round(sim.savedOrdersPerMonth).toLocaleString('en-US');
+
+    const p = preset();
+    const planCostLocal = 29 / (p.fxToUsd || 1);
+    const savePerOrder = res.rtoCostPerFailedParcel + Number(state.inputs.adSpendPerOrder || 0);
+    const ordersToPayback = savePerOrder > 0 ? Math.max(1, Math.ceil(planCostLocal / savePerOrder)) : 1;
+    document.getElementById('simPaybackVal').textContent = `${ordersToPayback} ${t('simPaybackUnit')}`;
+
+    renderSensitivityChart(res);
+    renderPricingRoi(res, sim, ordersToPayback);
+    renderProfiles();
+  }
+
+  function renderSensitivityChart(currentRes) {
+    const svg = document.getElementById('sensitivityChart');
+    svg.textContent = '';
+    const ns = 'http://www.w3.org/2000/svg';
+    const make = (tag, attrs) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      return n;
+    };
+
+    const points = [];
+    for (let rto = 5; rto <= 40; rto += 5) {
+      const calc = Engine.calculateUnitEconomics({ ...state.inputs, codRtoPct: rto });
+      points.push({ rto, profit: calc.monthlyNetProfit });
+    }
+
+    const W = 640;
+    const H = 196;
+    const padL = 78;
+    const padR = 24;
+    const padT = 26;
+    const padB = 34;
+
+    const vals = points.map((p) => p.profit).concat([0]);
+    const minY = Math.min(...vals);
+    const maxY = Math.max(...vals);
+    const spanY = Math.max(1, maxY - minY);
+
+    const xOf = (rto) => padL + 28 + ((rto - 5) / 35) * (W - padL - padR - 56);
+    const yOf = (val) => padT + (1 - (val - minY) / spanY) * (H - padT - padB);
+
+    // Zero baseline
+    const y0 = yOf(0);
+    svg.appendChild(
+      make('line', {
+        x1: padL,
+        y1: y0,
+        x2: W - padR,
+        y2: y0,
+        stroke: '#9aa3ab',
+        'stroke-dasharray': '4 4',
+        'stroke-width': 1,
+      })
+    );
+    svg.appendChild(
+      make('text', {
+        x: padL - 8,
+        y: y0 + 4,
+        'text-anchor': 'end',
+        fill: '#768089',
+        'font-size': 10,
+      })
+    ).textContent = '0';
+
+    // Bars
+    const barW = 40;
+    for (const pt of points) {
+      const cx = xOf(pt.rto);
+      const yVal = yOf(pt.profit);
+      const top = Math.min(y0, yVal);
+      const height = Math.max(2, Math.abs(yVal - y0));
+      const isCurrent = Math.abs(pt.rto - Number(state.inputs.codRtoPct)) < 2.6;
+      const fill =
+        pt.profit < 0 ? '#c0392b' : isCurrent ? '#0d5c46' : '#5f9e89';
+
+      svg.appendChild(
+        make('rect', {
+          x: cx - barW / 2,
+          y: top,
+          width: barW,
+          height,
+          rx: 5,
+          fill,
+          opacity: isCurrent ? 1 : 0.78,
+        })
+      );
+
+      // X-axis label
+      svg.appendChild(
+        make('text', {
+          x: cx,
+          y: H - 12,
+          'text-anchor': 'middle',
+          fill: isCurrent ? '#141a1f' : '#525c65',
+          'font-size': 11,
+          'font-weight': isCurrent ? 700 : 500,
+        })
+      ).textContent = pt.rto + '%';
+
+      // Value label
+      const labelY = pt.profit >= 0 ? top - 5 : top + height + 11;
+      svg.appendChild(
+        make('text', {
+          x: cx,
+          y: Math.max(11, Math.min(H - 24, labelY)),
+          'text-anchor': 'middle',
+          fill: pt.profit < 0 ? '#b42318' : '#0d5c46',
+          'font-size': 9.5,
+          'font-weight': 600,
+        })
+      ).textContent = (pt.profit >= 0 ? '' : '-') + compactNum(Math.abs(pt.profit));
+    }
+
+    // Current marker note
+    svg.appendChild(
+      make('text', {
+        x: padL - 8,
+        y: padT + 4,
+        'text-anchor': 'end',
+        fill: '#525c65',
+        'font-size': 10,
+      })
+    ).textContent = compactNum(maxY);
+  }
+
+  function compactNum(n) {
+    if (Math.abs(n) >= 1_000_000) return (n / 1_000_000).toFixed(1) + 'M';
+    if (Math.abs(n) >= 1_000) return (n / 1_000).toFixed(0) + 'k';
+    return String(Math.round(n));
+  }
+
+  // ---------------- Profiles ----------------
+  function renderProfiles() {
+    const container = document.getElementById('profilesList');
+    container.textContent = '';
+    if (!state.profiles.length) {
+      container.appendChild(
+        el('p', {
+          className: 'card-sub',
+          style: 'grid-column:1/-1',
+          text: t('noProfiles'),
+        })
+      );
+      return;
+    }
+
+    state.profiles.forEach((prof, idx) => {
+      const calc = Engine.calculateUnitEconomics(prof.inputs);
+      const item = el('div', { className: 'profile-item' }, [
+        el('div', { className: 'profile-item-top' }, [
+          el('span', { className: 'profile-name', text: prof.name }),
+          el('span', { className: 'pay-tag', text: prof.market }),
+        ]),
+        el('div', {
+          className: 'profile-meta num',
+          text: `${calc.orders} orders · RTO ${prof.inputs.codRtoPct}% · ${Math.round(calc.monthlyNetProfit).toLocaleString('en-US')} ${Data.MARKET_PRESETS[prof.market].currency}`,
+        }),
+        el('div', { className: 'profile-actions' }, [
+          el('button', {
+            type: 'button',
+            className: 'btn btn-sm',
+            text: state.lang === 'ar' ? 'تحميل' : 'Load',
+            onClick: () => {
+              state.market = prof.market;
+              state.storeName = prof.name;
+              state.inputs = clone(prof.inputs);
+              syncInputsToDom();
+              saveState();
+              renderAll();
+              showToast(t('toastSaved'));
+            },
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-sm btn-ghost',
+            text: t('deleteOrder'),
+            onClick: () => {
+              state.profiles.splice(idx, 1);
+              saveState();
+              renderProfiles();
+            },
+          }),
+        ]),
+      ]);
+      container.appendChild(item);
+    });
+  }
+
+  // ---------------- Queue & Scoring ----------------
+  function getScoringContext() {
+    const blacklistPhones = new Set(state.blacklist.map((b) => b.phone));
+    const duplicateCounts = {};
+    for (const o of state.orders) {
+      const norm = Engine.normalizePhone(o.phone, state.market);
+      if (norm) duplicateCounts[norm] = (duplicateCounts[norm] || 0) + 1;
+    }
+    return {
+      market: state.market,
+      avgAov: Number(state.inputs.aov) || 500,
+      blacklistPhones,
+      duplicateCounts,
+      weights: state.weights,
+    };
+  }
+
+  function renderQueue() {
+    const ctx = getScoringContext();
+    const scored = state.orders.map((order) => ({
+      order,
+      eval: Engine.scoreOrder(order, ctx),
+    }));
+
+    const highCount = scored.filter((x) => x.eval.level === 'high').length;
+    const confirmedCount = scored.filter((x) => x.order.status === 'confirmed').length;
+    const atRiskShipping =
+      scored.filter((x) => x.eval.level === 'high' && x.order.status !== 'cancelled').length *
+      (Number(state.inputs.shipOutbound) + Number(state.inputs.shipReturn));
+
+    document.getElementById('navHighRiskCount').textContent = String(highCount);
+    document.getElementById('navBlacklistCount').textContent = String(state.blacklist.length);
+    document.getElementById('qStatTotal').textContent = String(scored.length);
+    document.getElementById('qStatHigh').textContent = String(highCount);
+    document.getElementById('qStatConfirmed').textContent = String(confirmedCount);
+    document.getElementById('qStatRiskShip').textContent = fmtMoney(atRiskShipping);
+
+    document.querySelectorAll('#queueFilterPills .pill-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-filter') === state.queueFilter);
+    });
+
+    const filtered = scored.filter((x) => {
+      const f = state.queueFilter;
+      if (f === 'all') return true;
+      if (f === 'high' || f === 'medium' || f === 'low') return x.eval.level === f;
+      return x.order.status === f;
+    });
+
+    const tbody = document.getElementById('ordersTableBody');
+    tbody.textContent = '';
+
+    if (!filtered.length) {
+      tbody.appendChild(
+        el('tr', null, [
+          el('td', {
+            colspan: 7,
+            style: 'text-align:center;padding:30px;color:var(--ink-muted)',
+            text: t('emptyQueue'),
+          }),
+        ])
+      );
+      return;
+    }
+
+    const tplPack = state.templates[state.queueDialect] || Data.DEFAULT_TEMPLATES.EG;
+
+    for (const { order, eval: ev } of filtered) {
+      const vars = {
+        name: order.customer,
+        order_id: order.id,
+        store_name: state.storeName || t('brandName'),
+        total: fmtMoney(order.total),
+        items: order.items,
+        address: `${order.city} - ${order.address}`,
+      };
+      const msgKey = ev.level === 'high' ? 'deposit' : order.status === 'confirmed' ? 'delivery' : 'confirm';
+      const msg = Engine.renderTemplate(tplPack[msgKey], vars);
+      const waUrl = Engine.buildWhatsAppUrl(order.phone, state.market, msg);
+      const waLabel =
+        ev.level === 'high' ? t('waDeposit') : order.status === 'confirmed' ? t('waDelivery') : t('waConfirm');
+
+      const isCod = String(order.paymentMethod).toUpperCase() === 'COD';
+      const statusSel = el(
+        'select',
+        {
+          className: 'status-select',
+          'aria-label': 'Order status',
+          onChange: (e) => {
+            order.status = e.target.value;
+            saveState();
+            renderQueue();
+          },
+        },
+        ['pending', 'confirmed', 'hold', 'cancelled'].map((st) => {
+          const opt = el('option', { value: st, text: t('status_' + st) });
+          if (order.status === st) opt.selected = true;
+          return opt;
+        })
+      );
+
+      const reasonsUl = el(
+        'ul',
+        { className: 'reasons-list' },
+        ev.reasons.slice(0, 3).map((r) =>
+          el('li', {
+            text: `• ${t(r.key)}${r.pts ? ` (${r.pts > 0 ? '+' : ''}${r.pts})` : ''}`,
+          })
+        )
+      );
+
+      const tr = el('tr', null, [
+        el('td', null, [
+          el('div', { className: 'order-id num', text: order.id }),
+          el('div', { className: 'cell-sub', text: order.items }),
+        ]),
+        el('td', null, [
+          el('div', { style: 'font-weight:600', text: order.customer }),
+          el('div', { className: 'cell-sub num', text: order.phone }),
+        ]),
+        el('td', null, [
+          el('div', { style: 'font-weight:600', text: order.city }),
+          el('div', { className: 'cell-sub', text: order.address }),
+        ]),
+        el('td', null, [
+          el('div', { className: 'num', style: 'font-weight:700', text: fmtMoney(order.total) }),
+          el('span', {
+            className: 'pay-tag ' + (isCod ? 'cod' : 'prepaid'),
+            text: order.paymentMethod,
+          }),
+        ]),
+        el('td', null, [
+          el('span', {
+            className: 'risk-badge ' + ev.level,
+            text: `${ev.score} / 100 · ${t('risk' + ev.level.charAt(0).toUpperCase() + ev.level.slice(1))}`,
+          }),
+          reasonsUl,
+        ]),
+        el('td', null, [statusSel]),
+        el('td', null, [
+          el('div', { className: 'row-actions' }, [
+            el('a', {
+              className: 'btn btn-sm btn-wa',
+              href: waUrl,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              text: waLabel,
+            }),
+            el('div', { className: 'row-actions-inline' }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn-sm btn-danger-soft',
+                style: 'flex:1',
+                text: t('blockNumber'),
+                onClick: () => {
+                  const norm = Engine.normalizePhone(order.phone, state.market);
+                  if (norm && !state.blacklist.some((b) => b.phone === norm)) {
+                    state.blacklist.unshift({
+                      phone: norm,
+                      rawPhone: order.phone,
+                      name: order.customer,
+                      refusals: 1,
+                      note: `Blocked from ${order.id}`,
+                    });
+                    order.status = 'hold';
+                    saveState();
+                    renderQueue();
+                    renderBlacklist();
+                    showToast(t('toastBlocked'));
+                  }
+                },
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-sm btn-ghost',
+                text: '×',
+                'aria-label': t('deleteOrder'),
+                onClick: () => {
+                  state.orders = state.orders.filter((x) => x.id !== order.id);
+                  saveState();
+                  renderQueue();
+                },
+              }),
+            ]),
+          ]),
+        ]),
+      ]);
+
+      tbody.appendChild(tr);
+    }
+  }
+
+  function downloadFile(content, filename, mime) {
+    const blob = new Blob(['\uFEFF' + content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportConfirmedOrdersCsv() {
+    const ctx = getScoringContext();
+    const confirmed = state.orders.filter((o) => o.status === 'confirmed');
+    const source = confirmed.length ? confirmed : state.orders;
+    const headers = ['order_id', 'customer', 'phone', 'city', 'address', 'items', 'cod_amount', 'payment_method', 'risk_score', 'status'];
+    const rows = source.map((o) => {
+      const ev = Engine.scoreOrder(o, ctx);
+      return [
+        o.id,
+        o.customer,
+        o.phone,
+        o.city,
+        o.address,
+        o.items,
+        String(o.paymentMethod).toUpperCase() === 'COD' ? o.total : 0,
+        o.paymentMethod,
+        ev.score,
+        o.status,
+      ];
+    });
+    downloadFile(Engine.toCsv(rows, headers), `saficod-confirmed-${state.market.toLowerCase()}.csv`, 'text/csv;charset=utf-8;');
+    showToast(t('toastExported'));
+  }
+
+  function importOrdersFromCsvText(text) {
+    const rows = Engine.parseCsv(text);
+    if (rows.length < 2) return 0;
+    const headers = rows[0].map((h) => h.toLowerCase().trim());
+    const idxOf = (names) => headers.findIndex((h) => names.includes(h));
+
+    const iId = idxOf(['id', 'order_id', 'order', 'رقم الطلب']);
+    const iCust = idxOf(['customer', 'name', 'العميل']);
+    const iPhone = idxOf(['phone', 'mobile', 'الهاتف', 'الموبايل']);
+    const iCity = idxOf(['city', 'governorate', 'المدينة', 'المحافظة']);
+    const iAddr = idxOf(['address', 'العنوان']);
+    const iItems = idxOf(['items', 'product', 'products', 'المنتجات']);
+    const iTotal = idxOf(['total', 'amount', 'price', 'المبلغ']);
+    const iPay = idxOf(['paymentmethod', 'payment_method', 'payment', 'الدفع']);
+    const iPrior = idxOf(['priordeliveredorders', 'prior', 'delivered']);
+
+    let added = 0;
+    for (let r = 1; r < rows.length; r++) {
+      const cols = rows[r];
+      if (!cols.length) continue;
+      const order = {
+        id: (iId >= 0 && cols[iId]) || `CSV-${Date.now()}-${r}`,
+        customer: (iCust >= 0 && cols[iCust]) || 'Customer',
+        phone: (iPhone >= 0 && cols[iPhone]) || '',
+        city: (iCity >= 0 && cols[iCity]) || '',
+        address: (iAddr >= 0 && cols[iAddr]) || '',
+        items: (iItems >= 0 && cols[iItems]) || 'Order items',
+        total: Number(iTotal >= 0 ? cols[iTotal] : 0) || Number(state.inputs.aov),
+        paymentMethod: ((iPay >= 0 && cols[iPay]) || 'COD').toUpperCase(),
+        priorDeliveredOrders: Number(iPrior >= 0 ? cols[iPrior] : 0) || 0,
+        status: 'pending',
+      };
+      state.orders.unshift(order);
+      added++;
+    }
+    return added;
+  }
+
+  // ---------------- Blacklist & Rules ----------------
+  function renderBlacklist() {
+    document.getElementById('navBlacklistCount').textContent = String(state.blacklist.length);
+    const list = document.getElementById('blacklistItems');
+    list.textContent = '';
+
+    if (!state.blacklist.length) {
+      list.appendChild(
+        el('p', {
+          className: 'card-sub',
+          text: state.lang === 'ar' ? 'قائمة الحظر فارغة حالياً.' : 'Your blacklist is currently empty.',
+        })
+      );
+    } else {
+      state.blacklist.forEach((item, idx) => {
+        list.appendChild(
+          el('div', { className: 'blacklist-item' }, [
+            el('div', null, [
+              el('div', { style: 'font-weight:700;font-size:0.86rem' }, [
+                el('span', { className: 'num', text: item.rawPhone || item.phone }),
+                item.name ? el('span', { text: ' — ' + item.name, style: 'color:var(--ink-secondary);font-weight:500' }) : null,
+              ]),
+              el('div', {
+                className: 'cell-sub',
+                text: `${item.refusals || 1} ${state.lang === 'ar' ? 'مرات رفض' : 'refusal(s)'}${item.note ? ' · ' + item.note : ''}`,
+              }),
+            ]),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-sm btn-ghost',
+              text: t('deleteOrder'),
+              onClick: () => {
+                state.blacklist.splice(idx, 1);
+                saveState();
+                renderBlacklist();
+                renderQueue();
+              },
+            }),
+          ])
+        );
+      });
+    }
+
+    const rulesWrap = document.getElementById('rulesSliders');
+    rulesWrap.textContent = '';
+    const ruleLabels = {
+      blacklist: { ar: 'رقم في قائمة الحظر', en: 'Blacklist match' },
+      invalidPhone: { ar: 'رقم غير صحيح أو أرضي', en: 'Invalid / landline phone' },
+      shortAddress: { ar: 'عنوان قصير جداً', en: 'Short / incomplete address' },
+      noLandmark: { ar: 'بدون علامة مميزة/شقة', en: 'Missing landmark / flat' },
+      highValue: { ar: 'قيمة COD ≥ ضعف المتوسط', en: 'High COD value (≥2× AOV)' },
+      duplicatePhone: { ar: 'طلب مكرر بنفس الرقم', en: 'Duplicate phone in queue' },
+      remoteZone: { ar: 'منطقة نائية عالية المرتجعات', en: 'Remote high-RTO region' },
+      firstTimeCod: { ar: 'عميل لأول مرة COD', en: 'First-time COD customer' },
+    };
+
+    Object.keys(DEFAULT_WEIGHTS).forEach((key) => {
+      const pill = el('span', { className: 'range-pill num', text: '+' + state.weights[key] });
+      const slider = el('input', {
+        type: 'range',
+        min: 0,
+        max: 80,
+        step: 1,
+        value: state.weights[key],
+        onInput: (e) => {
+          state.weights[key] = Number(e.target.value);
+          pill.textContent = '+' + state.weights[key];
+          saveState();
+          renderQueue();
+        },
+      });
+      rulesWrap.appendChild(
+        el('div', { className: 'field' }, [
+          el('label', { text: ruleLabels[key][state.lang] }),
+          el('div', { className: 'range-row' }, [slider, pill]),
+        ])
+      );
+    });
+  }
+
+  // ---------------- Templates ----------------
+  function renderTemplates() {
+    document.querySelectorAll('#tplTypePills .pill-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-tpltype') === state.tplType);
+    });
+    const dialect = state.tplDialect;
+    const type = state.tplType;
+    const raw =
+      (state.templates[dialect] && state.templates[dialect][type]) ||
+      Data.DEFAULT_TEMPLATES[dialect][type];
+
+    const editor = document.getElementById('tplEditor');
+    editor.value = raw;
+    editor.dir = dialect === 'EN' ? 'ltr' : 'rtl';
+
+    const sampleOrder = state.orders[0] || Data.SAMPLE_ORDERS.EG[0];
+    const rendered = Engine.renderTemplate(raw, {
+      name: sampleOrder.customer,
+      order_id: sampleOrder.id,
+      store_name: state.storeName || t('brandName'),
+      total: fmtMoney(sampleOrder.total),
+      items: sampleOrder.items,
+      address: `${sampleOrder.city} — ${sampleOrder.address}`,
+    });
+
+    document.getElementById('waPreviewStoreName').textContent = state.storeName || t('brandName');
+    const bubble = document.getElementById('waPreviewBubble');
+    bubble.textContent = rendered;
+    bubble.dir = dialect === 'EN' ? 'ltr' : 'rtl';
+  }
+
+  // ---------------- Pricing & GTM ----------------
+  function renderPricingRoi(res, sim, ordersToPayback) {
+    const annual = state.billingCycle === 'annual';
+    document.getElementById('billMonthlyBtn').classList.toggle('active', !annual);
+    document.getElementById('billAnnualBtn').classList.toggle('active', annual);
+
+    document.getElementById('pricingRoiText').textContent =
+      state.lang === 'ar'
+        ? `بناءً على بيانات متجرك (${res.orders.toLocaleString('en-US')} طلب/شهر)، إنقاذ ${ordersToPayback} طلبات فقط يغطي اشتراك باقة Growth. وفي سيناريو المحاكاة توفر ${fmtMoney(sim.monthlyProfitDelta)} شهرياً.`
+        : `At your store volume (${res.orders.toLocaleString('en-US')} orders/mo), saving just ${ordersToPayback} RTO parcel(s) covers the Growth plan. Your simulated recovery adds ${fmtMoney(sim.monthlyProfitDelta)}/mo.`;
+
+    const plans = [
+      {
+        name: t('planFree'),
+        price: 0,
+        features:
+          state.lang === 'ar'
+            ? [
+                'حاسبة صافي الربح وVAT وBNPL غير محدودة',
+                'حتى 100 طلب/شهر في طابور الفحص اليدوي',
+                'قوالب واتساب بالأربع لهجات (روابط wa.me)',
+                'تخزين محلي آمن في المتصفح',
+              ]
+            : [
+                'Unlimited COD Profit, VAT & BNPL calculator',
+                'Up to 100 orders/mo manual risk queue',
+                '4-dialect WhatsApp confirmation templates',
+                'Private local browser storage',
+              ],
+        cta: t('ctaStartFree'),
+        featured: false,
+      },
+      {
+        name: t('planGrowth'),
+        price: annual ? 23 : 29,
+        features:
+          state.lang === 'ar'
+            ? [
+                'عدد طلبات غير محدود + استيراد وتصدير CSV لشركات الشحن',
+                'سعر شهري ثابت بدون رسوم لكل رسالة أو عميل',
+                'قواعد مخاطر مخصصة وقائمة حظر مشتركة للمتجر',
+                'تجهيز ربط Shopify / Salla / Zid + تقارير PDF',
+              ]
+            : [
+                'Unlimited orders + courier-ready CSV export',
+                'Flat rate — zero per-order or per-message tax',
+                'Custom risk weights & repeat-refuser blacklist',
+                'Shopify / Salla / Zid webhook blueprint & PDF reports',
+              ],
+        cta: t('ctaRequestAccess'),
+        featured: true,
+      },
+      {
+        name: t('planScale'),
+        price: annual ? 63 : 79,
+        features:
+          state.lang === 'ar'
+            ? [
+                'متاجر وفرق متعددة (مناسب للوكالات ومشتري الإعلانات)',
+                'تأكيد واتساب تلقائي عبر WhatsApp Cloud API (عند التفعيل)',
+                'مقارنة أداء شركات الشحن (Bosta / Mylerz / Aramex)',
+                'دعم أولوية ومراجعة اقتصاديات الوحدة',
+              ]
+            : [
+                'Multi-store workspaces for brands & agencies',
+                'Automated WhatsApp Cloud API workflow (backend ready)',
+                'Courier RTO benchmarking (Bosta / Mylerz / Aramex)',
+                'Priority onboarding & unit-economics audit',
+              ],
+        cta: t('ctaRequestAccess'),
+        featured: false,
+      },
+    ];
+
+    const grid = document.getElementById('pricingGrid');
+    grid.textContent = '';
+    for (const plan of plans) {
+      grid.appendChild(
+        el('div', { className: 'price-card' + (plan.featured ? ' featured' : '') }, [
+          el('div', { className: 'price-top' }, [
+            el('strong', { style: 'font-size:1rem', text: plan.name }),
+            plan.featured ? el('span', { className: 'price-tag', text: t('mostPopular') }) : null,
+          ]),
+          el('div', { className: 'price-amount num' }, [
+            document.createTextNode('$' + plan.price),
+            el('span', { text: state.lang === 'ar' ? ' / شهرياً' : ' / mo' }),
+          ]),
+          el(
+            'ul',
+            { className: 'price-features' },
+            plan.features.map((f) => el('li', { text: f }))
+          ),
+          el('button', {
+            type: 'button',
+            className: 'btn ' + (plan.featured ? 'btn-primary' : ''),
+            text: plan.cta,
+            onClick: () => {
+              if (plan.price === 0) {
+                switchTab('profit');
+              } else {
+                showToast(
+                  state.lang === 'ar'
+                    ? 'راجع README.md في المشروع لتفعيل الربط والدفع الحقيقي'
+                    : 'See README.md in the project to connect live webhooks & billing'
+                );
+              }
+            },
+          }),
+        ])
+      );
+    }
+
+    const docs = [
+      {
+        title: 'MARKET_RESEARCH.md',
+        desc:
+          state.lang === 'ar'
+            ? 'أبحاث السوق الموثّقة لشهر ديسمبر 2026، فجوات المنافسين، ومؤشرات العائد.'
+            : 'Verified Dec 2026 market data, BigIdeasDB benchmarks, and competitor gaps.',
+      },
+      {
+        title: 'LAUNCH_KIT.md',
+        desc:
+          state.lang === 'ar'
+            ? 'منشورات إطلاق جاهزة (مصري/خليجي/إنجليزي) + رسائل Outreach + سكريبت ديمو.'
+            : 'Ready-to-post launch copy (Arabic EG/GCC & English), cold emails & demo script.',
+      },
+      {
+        title: 'REALISTIC_REVENUE_PLAN.md',
+        desc:
+          state.lang === 'ar'
+            ? 'خريطة طريق واقعية من $0 إلى $1K → $10K → $83.3K MRR بدون وعود وهمية.'
+            : 'Honest financial math from $0 to $1K → $10K → $83.3K MRR ($1M ARR).',
+      },
+    ];
+
+    const gtmGrid = document.getElementById('gtmDocsGrid');
+    gtmGrid.textContent = '';
+    for (const d of docs) {
+      gtmGrid.appendChild(
+        el('div', { className: 'gtm-item' }, [
+          el('h4', { className: 'num', text: d.title }),
+          el('p', { text: d.desc }),
+        ])
+      );
+    }
+  }
+
+  function renderAll() {
+    applyI18n();
+    renderProfit();
+    renderQueue();
+    renderBlacklist();
+    renderTemplates();
+  }
+
+  // ---------------- Event Wiring ----------------
+  function bindEvents() {
+    // Market buttons
+    document.querySelectorAll('.market-btn[data-market]').forEach((btn) => {
+      btn.addEventListener('click', () => switchMarket(btn.getAttribute('data-market')));
+    });
+
+    // Language toggle
+    document.getElementById('langToggle').addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      saveState();
+      renderAll();
+    });
+
+    // Print report
+    document.getElementById('printReportBtn').addEventListener('click', () => {
+      switchTab('profit');
+      window.print();
+    });
+
+    // Tabs
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    // Store name
+    document.getElementById('inpStoreName').addEventListener('input', (e) => {
+      state.storeName = e.target.value;
+      saveState();
+      renderTemplates();
+    });
+
+    // Calculator inputs
+    for (const [id, key, type] of INPUT_MAP) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      node.addEventListener(type === 'bool' ? 'change' : 'input', () => {
+        state.inputs[key] = type === 'bool' ? node.checked : Number(node.value);
+        saveState();
+        renderProfit();
+        renderQueue();
+      });
+    }
+
+    // Simulator sliders
+    document.getElementById('simRangeRto').addEventListener('input', (e) => {
+      state.simTargetRto = Number(e.target.value);
+      saveState();
+      renderProfit();
+    });
+    document.getElementById('simRangeShift').addEventListener('input', (e) => {
+      state.simShiftPrepaid = Number(e.target.value);
+      saveState();
+      renderProfit();
+    });
+
+    // Save profile
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      const name = (state.storeName || '').trim() || preset().sampleStoreName;
+      state.profiles.unshift({
+        name,
+        market: state.market,
+        inputs: clone(state.inputs),
+      });
+      if (state.profiles.length > 8) state.profiles.pop();
+      saveState();
+      renderProfiles();
+      showToast(t('toastSaved'));
+    });
+
+    // Queue filter pills
+    document.querySelectorAll('#queueFilterPills .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.queueFilter = btn.getAttribute('data-filter');
+        saveState();
+        renderQueue();
+      });
+    });
+
+    document.getElementById('queueDialectSelect').addEventListener('change', (e) => {
+      state.queueDialect = e.target.value;
+      saveState();
+      renderQueue();
+    });
+
+    document.getElementById('exportConfirmedBtn').addEventListener('click', exportConfirmedOrdersCsv);
+
+    document.getElementById('clearQueueBtn').addEventListener('click', () => {
+      state.orders = [];
+      saveState();
+      renderQueue();
+    });
+
+    // Modals
+    document.getElementById('openAddOrderBtn').addEventListener('click', () => {
+      document.getElementById('newOrdTotal').value = state.inputs.aov;
+      document.getElementById('addOrderModal').classList.add('open');
+    });
+
+    document.getElementById('openCsvImportBtn').addEventListener('click', () => {
+      document.getElementById('csvModal').classList.add('open');
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.getAttribute('data-close-modal')).classList.remove('open');
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) bd.classList.remove('open');
+      });
+    });
+
+    document.getElementById('addOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.orders.unshift({
+        id: document.getElementById('newOrdId').value.trim(),
+        customer: document.getElementById('newOrdCustomer').value.trim(),
+        phone: document.getElementById('newOrdPhone').value.trim(),
+        city: document.getElementById('newOrdCity').value.trim(),
+        address: document.getElementById('newOrdAddress').value.trim(),
+        items: document.getElementById('newOrdItems').value.trim(),
+        total: Number(document.getElementById('newOrdTotal').value) || 0,
+        paymentMethod: document.getElementById('newOrdPay').value,
+        priorDeliveredOrders: Number(document.getElementById('newOrdPrior').value) || 0,
+        status: 'pending',
+      });
+      e.target.reset();
+      document.getElementById('addOrderModal').classList.remove('open');
+      saveState();
+      renderQueue();
+      showToast(t('toastSaved'));
+    });
+
+    document.getElementById('csvFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('csvPasteArea').value = String(reader.result || '');
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    document.getElementById('csvImportConfirmBtn').addEventListener('click', () => {
+      const text = document.getElementById('csvPasteArea').value;
+      const added = importOrdersFromCsvText(text);
+      if (added > 0) {
+        document.getElementById('csvModal').classList.remove('open');
+        saveState();
+        renderQueue();
+        showToast(`${t('toastImported')} (${added})`);
+      }
+    });
+
+    // Blacklist check & add
+    document.getElementById('checkPhoneBtn').addEventListener('click', () => {
+      const raw = document.getElementById('checkPhoneInput').value;
+      const norm = Engine.normalizePhone(raw, state.market);
+      const hit = state.blacklist.find((b) => b.phone === norm);
+      const resEl = document.getElementById('checkPhoneResult');
+      resEl.className = 'check-result show ' + (hit ? 'blocked' : 'clean');
+      resEl.textContent = hit
+        ? state.lang === 'ar'
+          ? `${t('checkPhoneBlocked')} (${hit.refusals || 1} مرات رفض)`
+          : `${t('checkPhoneBlocked')} (${hit.refusals || 1} refusal(s))`
+        : t('checkPhoneClean');
+    });
+
+    document.getElementById('addBlacklistForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('blPhone').value.trim();
+      const norm = Engine.normalizePhone(raw, state.market);
+      if (!norm) return;
+      if (!state.blacklist.some((b) => b.phone === norm)) {
+        state.blacklist.unshift({
+          phone: norm,
+          rawPhone: raw,
+          name: document.getElementById('blName').value.trim(),
+          refusals: Number(document.getElementById('blRefusals').value) || 1,
+          note: document.getElementById('blNote').value.trim(),
+        });
+      }
+      e.target.reset();
+      saveState();
+      renderBlacklist();
+      renderQueue();
+      showToast(t('toastBlocked'));
+    });
+
+    document.getElementById('exportBlacklistBtn').addEventListener('click', () => {
+      const rows = state.blacklist.map((b) => [b.phone, b.rawPhone || '', b.name || '', b.refusals || 1, b.note || '']);
+      downloadFile(Engine.toCsv(rows, ['normalized_phone', 'raw_phone', 'name', 'refusals', 'note']), 'saficod-blacklist.csv', 'text/csv;charset=utf-8;');
+      showToast(t('toastExported'));
+    });
+
+    document.getElementById('resetRulesBtn').addEventListener('click', () => {
+      state.weights = clone(DEFAULT_WEIGHTS);
+      saveState();
+      renderBlacklist();
+      renderQueue();
+      showToast(t('toastSaved'));
+    });
+
+    // Templates
+    document.getElementById('tplDialectSelect').addEventListener('change', (e) => {
+      state.tplDialect = e.target.value;
+      saveState();
+      renderTemplates();
+    });
+
+    document.querySelectorAll('#tplTypePills .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tplType = btn.getAttribute('data-tpltype');
+        saveState();
+        renderTemplates();
+      });
+    });
+
+    document.getElementById('tplEditor').addEventListener('input', (e) => {
+      if (!state.templates[state.tplDialect]) {
+        state.templates[state.tplDialect] = clone(Data.DEFAULT_TEMPLATES[state.tplDialect]);
+      }
+      state.templates[state.tplDialect][state.tplType] = e.target.value;
+      saveState();
+      const sampleOrder = state.orders[0] || Data.SAMPLE_ORDERS.EG[0];
+      document.getElementById('waPreviewBubble').textContent = Engine.renderTemplate(
+        e.target.value,
+        {
+          name: sampleOrder.customer,
+          order_id: sampleOrder.id,
+          store_name: state.storeName || t('brandName'),
+          total: fmtMoney(sampleOrder.total),
+          items: sampleOrder.items,
+          address: `${sampleOrder.city} — ${sampleOrder.address}`,
+        }
+      );
+    });
+
+    document.querySelectorAll('#tplVarChips .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const editor = document.getElementById('tplEditor');
+        const v = chip.getAttribute('data-var');
+        const start = editor.selectionStart || editor.value.length;
+        const end = editor.selectionEnd || editor.value.length;
+        editor.value = editor.value.slice(0, start) + v + editor.value.slice(end);
+        editor.dispatchEvent(new Event('input'));
+        editor.focus();
+      });
+    });
+
+    document.getElementById('copyTemplateBtn').addEventListener('click', () => {
+      const txt = document.getElementById('tplEditor').value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(t('toastCopied')));
+      } else {
+        showToast(t('toastCopied'));
+      }
+    });
+
+    document.getElementById('resetTemplateBtn').addEventListener('click', () => {
+      if (!state.templates[state.tplDialect]) state.templates[state.tplDialect] = {};
+      state.templates[state.tplDialect][state.tplType] =
+        Data.DEFAULT_TEMPLATES[state.tplDialect][state.tplType];
+      saveState();
+      renderTemplates();
+      showToast(t('toastSaved'));
+    });
+
+    // Billing toggle
+    document.getElementById('billMonthlyBtn').addEventListener('click', () => {
+      state.billingCycle = 'monthly';
+      saveState();
+      renderProfit();
+    });
+    document.getElementById('billAnnualBtn').addEventListener('click', () => {
+      state.billingCycle = 'annual';
+      saveState();
+      renderProfit();
+    });
+  }
+
+  // Boot
+  syncInputsToDom();
+  bindEvents();
+  switchTab(state.activeTab || 'profit');
+  renderAll();
+})();
+
+</script>
+</body>
+</html>

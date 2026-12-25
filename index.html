@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafiCOD — صافي كود | حاسبة صافي ربح الدفع عند الاستلام وحماية مرتجعات COD</title>
+  <meta name="description" content="احسب صافي ربحك الحقيقي بعد ضريبة القيمة المضافة وعمولات Paymob ومدى وتابي وتمارا ومرتجعات الدفع عند الاستلام (RTO) في مصر والسعودية والإمارات، مع فحص مخاطر الطلبات وتأكيد واتساب بنقرة واحدة." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230d5c46'/%3E%3Cpath d='M18 28s8-4 8-10V11l-8-3-8 3v7c0 6 8 10 8 10z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m14.5 18 2.4 2.4 4.6-4.8' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#profit" class="brand" id="brandLink">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brandName">صافي كود</span>
+          <span class="brand-tag" data-i18n="brandTag">حماية أرباح الدفع عند الاستلام</span>
+        </div>
+      </a>
+
+      <div class="topbar-controls">
+        <div class="market-switcher" role="group" aria-label="Market selector">
+          <button type="button" class="market-btn active" data-market="EG" id="mktEG">EG</button>
+          <button type="button" class="market-btn" data-market="SA" id="mktSA">KSA</button>
+          <button type="button" class="market-btn" data-market="AE" id="mktAE">UAE</button>
+          <button type="button" class="market-btn" data-market="US" id="mktUS">USD</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="btn btn-sm btn-primary no-print" id="printReportBtn" data-i18n="exportReport">تقرير PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-navigation Tabs -->
+  <nav class="subnav" aria-label="Main sections">
+    <div class="subnav-inner">
+      <button type="button" class="nav-tab active" data-tab="profit" id="tabProfit">
+        <span data-i18n="navProfit">حاسبة صافي الربح</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="queue" id="tabQueue">
+        <span data-i18n="navQueue">طابور التأكيد</span>
+        <span class="tab-badge" id="navHighRiskCount">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="blacklist" id="tabBlacklist">
+        <span data-i18n="navBlacklist">الحظر والقواعد</span>
+        <span class="tab-badge neutral" id="navBlacklistCount">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="templates" id="tabTemplates">
+        <span data-i18n="navTemplates">قوالب واتساب</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="pricing" id="tabPricing">
+        <span data-i18n="navPricing">الخطط والإطلاق</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: PROFIT CALCULATOR ==================== -->
+    <section class="panel active" id="panel-profit" aria-labelledby="heroHeading">
+      <div class="hero-strip">
+        <div class="hero-copy">
+          <div class="hero-eyebrow" data-i18n="heroEyebrow">مصر · السعودية · الإمارات · Shopify / Salla / Zid</div>
+          <h1 class="hero-title" id="heroHeading" data-i18n="heroTitle">اعرف صافي ربحك الحقيقي وأوقف نزيف مرتجعات COD</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            تحسب منصات الإعلانات المبيعات شاملة الضريبة وقبل خصم مرتجعات الدفع عند الاستلام وعمولات تابي وتمارا وPaymob. صافي كود يكشف لك الربح الحقيقي، يفحص مخاطر الطلبات، ويجهز رسائل تأكيد واتساب بنقرة واحدة — بدون ربط معقد.
+          </p>
+          <div class="benchmark-note" id="benchmarkNote"></div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card highlight-profit" id="kpiNetCard">
+          <span class="kpi-label" data-i18n="kpiNetProfit">صافي الربح الشهري الحقيقي</span>
+          <span class="kpi-value" id="kpiNetProfitVal">—</span>
+          <span class="kpi-meta" id="kpiNetProfitMeta">—</span>
+        </div>
+        <div class="kpi-card highlight-loss">
+          <span class="kpi-label" data-i18n="kpiRtoDrain">نزيف المرتجعات الشهري (RTO)</span>
+          <span class="kpi-value" id="kpiRtoDrainVal">—</span>
+          <span class="kpi-meta" id="kpiRtoDrainMeta">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiBeRoas">نقطة التعادل الحقيقية (ROAS)</span>
+          <span class="kpi-value" id="kpiBeRoasVal">—</span>
+          <span class="kpi-meta" id="kpiBeRoasMeta">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiNaiveRoas">مقارنة بـ ROAS الوهمي</span>
+          <span class="kpi-value" id="kpiNaiveRoasVal">—</span>
+          <span class="kpi-meta" id="kpiNaiveRoasMeta">—</span>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Left Input Column -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="inputsTitle">بيانات المتجر واقتصاديات الطلب</h2>
+            <button type="button" class="btn btn-sm no-print" id="saveProfileBtn" data-i18n="saveProfile">حفظ كملف</button>
+          </div>
+
+          <div class="form-section">
+            <div class="field-grid">
+              <div class="field full">
+                <label for="inpStoreName" data-i18n="storeNameLabel">اسم المتجر</label>
+                <input type="text" id="inpStoreName" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="sectionPricing">السعر والضريبة والتكلفة</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inpOrders" data-i18n="monthlyOrders">الطلبات الشهرية</label>
+                <input type="number" id="inpOrders" min="1" step="10" />
+              </div>
+              <div class="field">
+                <label for="inpAov" data-i18n="aov">متوسط قيمة الطلب (AOV)</label>
+                <input type="number" id="inpAov" min="1" step="10" />
+              </div>
+              <div class="field">
+                <label for="inpCogs" data-i18n="cogs">تكلفة البضاعة (COGS)</label>
+                <input type="number" id="inpCogs" min="0" step="5" />
+              </div>
+              <div class="field">
+                <label for="inpPackaging" data-i18n="packaging">التغليف والتجهيز</label>
+                <input type="number" id="inpPackaging" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpVat" data-i18n="vatPct">ضريبة القيمة المضافة (%)</label>
+                <input type="number" id="inpVat" min="0" max="50" step="0.5" />
+              </div>
+              <div class="field" style="justify-content:end">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="inpVatInclusive" checked />
+                  <span data-i18n="vatInclusive">الأسعار شاملة الضريبة</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="sectionLogistics">الشحن ونسبة المرتجعات (RTO)</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inpShipOut" data-i18n="shipOutbound">شحن الذهاب للطلب</label>
+                <input type="number" id="inpShipOut" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpShipRet" data-i18n="shipReturn">رسوم المرتجع للطلب المرفوض</label>
+                <input type="number" id="inpShipRet" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpRestock" data-i18n="restockLoss">هالك/تشغيل لكل مرتجع</label>
+                <input type="number" id="inpRestock" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpCodRto" data-i18n="codRtoPct">نسبة مرتجع COD (%)</label>
+                <input type="number" id="inpCodRto" min="0" max="90" step="1" />
+              </div>
+              <div class="field full">
+                <label for="inpPrepaidRet" data-i18n="prepaidReturnPct">نسبة مرتجع المدفوع مسبقاً (%)</label>
+                <input type="number" id="inpPrepaidRet" min="0" max="90" step="0.5" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="sectionPayments">توزيع الدفع والعمولات</h3>
+            <div class="field-grid-3">
+              <div class="field">
+                <label for="inpCodShare" data-i18n="codSharePct">نسبة COD (%)</label>
+                <input type="number" id="inpCodShare" min="0" max="100" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpCardShare" data-i18n="cardSharePct">نسبة البطاقات (%)</label>
+                <input type="number" id="inpCardShare" min="0" max="100" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpBnplShare" data-i18n="bnplSharePct">نسبة BNPL (%)</label>
+                <input type="number" id="inpBnplShare" min="0" max="100" step="1" />
+              </div>
+            </div>
+            <div class="field-grid" style="margin-block-start:10px">
+              <div class="field">
+                <label for="inpCodFee" data-i18n="codFeeFixed">رسوم تحصيل COD ثابتة</label>
+                <input type="number" id="inpCodFee" min="0" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="inpCardPct" id="lblCardPct" data-i18n="cardFeePct">عمولة البطاقات (%)</label>
+                <input type="number" id="inpCardPct" min="0" max="20" step="0.05" />
+              </div>
+              <div class="field">
+                <label for="inpCardFixed" data-i18n="cardFeeFixed">ثابت البطاقة</label>
+                <input type="number" id="inpCardFixed" min="0" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="inpBnplPct" id="lblBnplPct" data-i18n="bnplFeePct">عمولة BNPL (%)</label>
+                <input type="number" id="inpBnplPct" min="0" max="30" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="inpBnplFixed" data-i18n="bnplFeeFixed">ثابت BNPL</label>
+                <input type="number" id="inpBnplFixed" min="0" step="0.1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="sectionAds">الإعلانات والمصاريف الثابتة</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inpAdCpa" data-i18n="adSpendPerOrder">تكلفة الإعلان للطلب (CPA)</label>
+                <input type="number" id="inpAdCpa" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="inpOverhead" data-i18n="monthlyOverhead">مصاريف ثابتة شهرية</label>
+                <input type="number" id="inpOverhead" min="0" step="100" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Column -->
+        <div class="stack">
+          <!-- Monthly P&L Waterfall -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="waterfallTitle">أين تذهب كل مبيعة؟ (التفصيل الشهري)</h2>
+                <p class="card-sub" id="deliverySummaryLine">—</p>
+              </div>
+            </div>
+            <div class="waterfall-list" id="waterfallList"></div>
+          </div>
+
+          <!-- Recovery Simulator -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="simTitle">محاكي إنقاذ الأرباح (What-If)</h2>
+                <p class="card-sub" data-i18n="simSub">شاهد كم ستربح شهرياً عند خفض المرتجعات بتأكيد واتساب وتحويل جزء من COD لدفع مسبق.</p>
+              </div>
+            </div>
+
+            <div class="sim-grid">
+              <div class="field">
+                <label for="simRangeRto" data-i18n="simTargetRto">نسبة مرتجع COD المستهدفة</label>
+                <div class="range-row">
+                  <input type="range" id="simRangeRto" min="5" max="40" step="1" value="15" />
+                  <span class="range-pill num" id="simRtoVal">15%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="simRangeShift" data-i18n="simShiftPrepaid">تحويل جزء من COD لدفع مسبق</label>
+                <div class="range-row">
+                  <input type="range" id="simRangeShift" min="0" max="50" step="5" value="15" />
+                  <span class="range-pill num" id="simShiftVal">+15%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-results">
+              <div class="sim-stat accent">
+                <div class="sim-stat-label" data-i18n="simMonthlySaved">زيادة الربح الشهري</div>
+                <div class="sim-stat-val num" id="simMonthlyVal">—</div>
+              </div>
+              <div class="sim-stat accent">
+                <div class="sim-stat-label" data-i18n="simAnnualSaved">الزيادة السنوية</div>
+                <div class="sim-stat-val num" id="simAnnualVal">—</div>
+              </div>
+              <div class="sim-stat">
+                <div class="sim-stat-label" data-i18n="simOrdersSaved">طلبات تم إنقاذها / شهر</div>
+                <div class="sim-stat-val num" id="simOrdersVal">—</div>
+              </div>
+              <div class="sim-stat">
+                <div class="sim-stat-label" data-i18n="simPayback">تغطية اشتراك $29/شهرياً</div>
+                <div class="sim-stat-val" id="simPaybackVal">—</div>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <div class="chart-caption">
+                <span id="chartTitleText">حساسية صافي الربح تجاه نسبة مرتجعات COD</span>
+                <span id="chartLegendText" class="num">5% → 40% RTO</span>
+              </div>
+              <svg id="sensitivityChart" class="chart-svg" viewBox="0 0 640 196" role="img" aria-label="RTO sensitivity chart"></svg>
+            </div>
+          </div>
+
+          <!-- Saved Store Profiles -->
+          <div class="card no-print">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="profilesTitle">الملفات المحفوظة للمتاجر</h2>
+            </div>
+            <div class="profiles-list" id="profilesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ORDER CONFIRMATION QUEUE ==================== -->
+    <section class="panel" id="panel-queue">
+      <div class="queue-stats">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="statQueueTotal">إجمالي الطلبات</span>
+          <span class="kpi-value" id="qStatTotal">0</span>
+        </div>
+        <div class="kpi-card highlight-loss">
+          <span class="kpi-label" data-i18n="statQueueHigh">مخاطر عالية قبل الشحن</span>
+          <span class="kpi-value" id="qStatHigh">0</span>
+        </div>
+        <div class="kpi-card highlight-profit">
+          <span class="kpi-label" data-i18n="statQueueConfirmed">جاهز للشحن (مؤكد)</span>
+          <span class="kpi-value" id="qStatConfirmed">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="statQueueRiskValue">شحن مهدد بالخسارة</span>
+          <span class="kpi-value" id="qStatRiskShip">0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="queueTitle">طابور فحص المخاطر وتأكيد واتساب</h2>
+            <p class="card-sub" data-i18n="queueSub">كل طلب يُقيّم تلقائياً (0–100) قبل الشحن لحماية ميزانيتك من الشحن المزدوج.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-primary" id="openAddOrderBtn" data-i18n="addOrder">+ إضافة طلب</button>
+            <button type="button" class="btn btn-sm" id="openCsvImportBtn" data-i18n="importCsv">استيراد CSV</button>
+            <button type="button" class="btn btn-sm btn-wa" id="exportConfirmedBtn" data-i18n="exportConfirmed">تصدير المؤكد للشحن (CSV)</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="clearQueueBtn" data-i18n="clearSample">تفريغ القائمة</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="queueFilterPills">
+            <button type="button" class="pill-btn active" data-filter="all" data-i18n="filterAll">الكل</button>
+            <button type="button" class="pill-btn" data-filter="high" data-i18n="filterHigh">خطورة عالية</button>
+            <button type="button" class="pill-btn" data-filter="medium" data-i18n="filterMedium">متوسطة</button>
+            <button type="button" class="pill-btn" data-filter="low" data-i18n="filterLow">منخفضة</button>
+            <button type="button" class="pill-btn" data-filter="pending" data-i18n="filterPending">قيد التأكيد</button>
+            <button type="button" class="pill-btn" data-filter="confirmed" data-i18n="filterConfirmed">مؤكد</button>
+            <button type="button" class="pill-btn" data-filter="hold" data-i18n="filterHold">عربون / تعليق</button>
+          </div>
+          <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+            <select id="queueDialectSelect" aria-label="WhatsApp dialect">
+              <option value="EG">مصري عامي</option>
+              <option value="GCC">خليجي</option>
+              <option value="MSA">فصحى</option>
+              <option value="EN">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th data-i18n="colOrder">الطلب</th>
+                <th data-i18n="colCustomer">العميل والهاتف</th>
+                <th data-i18n="colAddress">المدينة والعنوان</th>
+                <th data-i18n="colTotal">المبلغ والدفع</th>
+                <th data-i18n="colRisk">درجة المخاطر والأسباب</th>
+                <th data-i18n="colStatus">الحالة</th>
+                <th data-i18n="colActions">إجراء سريع</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BLACKLIST & RULES ==================== -->
+    <section class="panel" id="panel-blacklist">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="blacklistTitle">قائمة الحظر وقواعد التقييم</h2>
+              <p class="card-sub" data-i18n="blacklistSub">أوقف العملاء ذوي المرتجعات المتكررة تلقائياً وخصص أوزان المخاطر لمتجرك.</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="exportBlacklistBtn">CSV</button>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="checkPhoneTitle">فحص سريع لرقم عميل</h3>
+            <div style="display:flex;gap:8px">
+              <div class="field" style="flex:1">
+                <input type="tel" id="checkPhoneInput" placeholder="01012345678" />
+              </div>
+              <button type="button" class="btn btn-primary" id="checkPhoneBtn" data-i18n="checkPhoneBtn">فحص الآن</button>
+            </div>
+            <div class="check-result" id="checkPhoneResult"></div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title" data-i18n="addBlacklistTitle">إضافة رقم إلى قائمة الحظر</h3>
+            <form id="addBlacklistForm" class="field-grid">
+              <div class="field">
+                <label for="blPhone" data-i18n="phoneLabel">رقم الهاتف</label>
+                <input type="tel" id="blPhone" required placeholder="01xxxxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="blName" data-i18n="nameOptional">الاسم (اختياري)</label>
+                <input type="text" id="blName" />
+              </div>
+              <div class="field">
+                <label for="blRefusals" data-i18n="refusalsLabel">عدد مرات الرفض</label>
+                <input type="number" id="blRefusals" min="1" value="2" />
+              </div>
+              <div class="field">
+                <label for="blNote" data-i18n="noteLabel">ملاحظة</label>
+                <input type="text" id="blNote" />
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary" data-i18n="addBlacklistBtn">إضافة للقائمة</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="blacklist-stack" id="blacklistItems"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="rulesTitle">أوزان نقاط المخاطر (Risk Weights)</h2>
+            <button type="button" class="btn btn-sm" id="resetRulesBtn" data-i18n="resetRules">استعادة الافتراضي</button>
+          </div>
+          <div class="stack" id="rulesSliders" style="gap:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: WHATSAPP TEMPLATES ==================== -->
+    <section class="panel" id="panel-templates">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="templatesTitle">قوالب رسائل واتساب جاهزة للتحويل</h2>
+            <p class="card-sub" data-i18n="templatesSub">خصص رسائلك بأربع لهجات (مصري، خليجي، فصحى، إنجليزي) مع معاينة حية ونسخ فوري.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="tplDialectSelect" class="status-select">
+              <option value="EG">مصري عامي</option>
+              <option value="GCC">خليجي</option>
+              <option value="MSA">فصحى</option>
+              <option value="EN">English</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="resetTemplateBtn" data-i18n="resetTemplate">استعادة الافتراضي</button>
+            <button type="button" class="btn btn-sm btn-wa" id="copyTemplateBtn" data-i18n="copyTemplate">نسخ القالب</button>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="tplTypePills" style="margin-block-end:16px">
+          <button type="button" class="pill-btn active" data-tpltype="confirm" data-i18n="tplConfirm">تأكيد الطلب</button>
+          <button type="button" class="pill-btn" data-tpltype="followup" data-i18n="tplFollowup">متابعة عدم الرد</button>
+          <button type="button" class="pill-btn" data-tpltype="deposit" data-i18n="tplDeposit">طلب عربون</button>
+          <button type="button" class="pill-btn" data-tpltype="delivery" data-i18n="tplDelivery">يوم التوصيل</button>
+        </div>
+
+        <div class="template-layout">
+          <div>
+            <div class="var-chips" id="tplVarChips">
+              <button type="button" class="chip" data-var="{name}">{name}</button>
+              <button type="button" class="chip" data-var="{order_id}">{order_id}</button>
+              <button type="button" class="chip" data-var="{store_name}">{store_name}</button>
+              <button type="button" class="chip" data-var="{total}">{total}</button>
+              <button type="button" class="chip" data-var="{items}">{items}</button>
+              <button type="button" class="chip" data-var="{address}">{address}</button>
+            </div>
+            <div class="field">
+              <textarea id="tplEditor" rows="13" style="line-height:1.65;min-height:290px"></textarea>
+            </div>
+          </div>
+
+          <div class="wa-preview-frame">
+            <div class="wa-preview-header">
+              <div class="wa-avatar">SC</div>
+              <span id="waPreviewStoreName">SafiCOD</span>
+            </div>
+            <div class="wa-preview-body">
+              <div class="wa-bubble" id="waPreviewBubble"></div>
+              <div class="wa-time">10:42 ✓✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PRICING & LAUNCH ==================== -->
+    <section class="panel" id="panel-pricing">
+      <div class="roi-banner">
+        <div>
+          <strong data-i18n="roiBoxTitle" style="display:block;font-size:0.96rem;margin-block-end:3px">حاسبة العائد الشخصي لمتجرك</strong>
+          <span id="pricingRoiText" style="font-size:0.86rem;color:var(--ink-secondary)">—</span>
+        </div>
+        <div class="billing-toggle">
+          <button type="button" class="market-btn active" id="billMonthlyBtn" data-i18n="billMonthly">شهري</button>
+          <button type="button" class="market-btn" id="billAnnualBtn" data-i18n="billAnnual">سنوي (وفر 20%)</button>
+        </div>
+      </div>
+
+      <div style="margin-block-end:18px">
+        <h2 class="card-title" data-i18n="pricingTitle" style="font-size:1.3rem">تسعير ثابت واضح — بدون رسوم خفية لكل رسالة</h2>
+        <p class="card-sub" data-i18n="pricingSub">على عكس الأدوات التي تحاسبك على كل عميل أو كل رسالة، صافي كود يركز على حماية هامش الربح بسعر شهري ثابت.</p>
+      </div>
+
+      <div class="pricing-grid" id="pricingGrid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" data-i18n="gtmTitle">ملفات خطة السوق والإطلاق (مرفقة في المشروع)</h3>
+        </div>
+        <div class="gtm-grid" id="gtmDocsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="disclaimerFooter">
+      ملاحظة شفافة: بيانات السوق الأولية (الضرائب وعمولات البوابات والشحن) مستندة إلى مؤشرات 2026 المنشورة وقابلة للتعديل حسب عقود متجرك. الربط المباشر مع Shopify / Salla / Zid وWhatsApp Cloud API وبوابات الدفع يتطلب تفعيل خادم خلفي وحسابات التاجر.
+    </p>
+    <span class="num">SafiCOD v1.0 · 2026</span>
+  </footer>
+
+  <!-- Modal: Add Order -->
+  <div class="modal-backdrop" id="addOrderModal" role="dialog" aria-modal="true" aria-labelledby="addOrderTitle">
+    <div class="modal">
+      <h2 class="card-title" id="addOrderTitle" data-i18n="modalAddOrderTitle">إضافة طلب جديد للفحص</h2>
+      <form id="addOrderForm" class="field-grid" style="margin-block-start:14px">
+        <div class="field">
+          <label for="newOrdId">ID</label>
+          <input type="text" id="newOrdId" required placeholder="ORD-5001" />
+        </div>
+        <div class="field">
+          <label for="newOrdCustomer">Customer</label>
+          <input type="text" id="newOrdCustomer" required />
+        </div>
+        <div class="field">
+          <label for="newOrdPhone">Phone</label>
+          <input type="tel" id="newOrdPhone" required placeholder="010xxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="newOrdCity">City / Governorate</label>
+          <input type="text" id="newOrdCity" required />
+        </div>
+        <div class="field full">
+          <label for="newOrdAddress">Full Address</label>
+          <input type="text" id="newOrdAddress" required />
+        </div>
+        <div class="field full">
+          <label for="newOrdItems">Items</label>
+          <input type="text" id="newOrdItems" required />
+        </div>
+        <div class="field">
+          <label for="newOrdTotal">Total</label>
+          <input type="number" id="newOrdTotal" min="1" required />
+        </div>
+        <div class="field">
+          <label for="newOrdPay">Payment Method</label>
+          <select id="newOrdPay">
+            <option value="COD">COD</option>
+            <option value="CARD">CARD (Prepaid)</option>
+            <option value="BNPL">BNPL / Wallet</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="newOrdPrior">Prior Delivered Orders</label>
+          <input type="number" id="newOrdPrior" min="0" value="0" />
+        </div>
+        <div class="field full modal-actions">
+          <button type="button" class="btn" data-close-modal="addOrderModal" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="save">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Import CSV -->
+  <div class="modal-backdrop" id="csvModal" role="dialog" aria-modal="true" aria-labelledby="csvTitle">
+    <div class="modal">
+      <h2 class="card-title" id="csvTitle" data-i18n="modalCsvTitle">استيراد طلبات من CSV</h2>
+      <p class="card-sub" data-i18n="modalCsvHint">الأعمدة المدعومة: id, customer, phone, city, address, items, total, paymentMethod (COD/CARD/BNPL), priorDeliveredOrders</p>
+      <div class="field" style="margin-block-start:12px">
+        <input type="file" id="csvFileInput" accept=".csv,text/csv" />
+      </div>
+      <div class="field" style="margin-block-start:10px">
+        <textarea id="csvPasteArea" rows="7" placeholder="id,customer,phone,city,address,items,total,paymentMethod,priorDeliveredOrders&#10;ORD-99,Omar,01011122233,Cairo,12 Abbas El Akkad apt 4,Jacket,1150,COD,0"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close-modal="csvModal" data-i18n="cancel">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="csvImportConfirmBtn" data-i18n="importNow">استيراد الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
